@@ -1,0 +1,4847 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Was ist Künstliche Intelligenz überhaupt?</title>
+    <style>
+        :root {
+            /* Farben */
+            --color-bg-deep: #162A45;
+            --color-bg-mid: #163559;
+            --color-bg-light: #1F3D63;
+            --color-text-primary: #F4F6FA;
+            --color-text-secondary: #C8D3E8;
+            --color-text-muted: #8A9AB8;
+            --color-accent-yellow: #E8E226;
+            --color-accent-cyan: #66C3E6;
+            --color-accent-green: #7CC97A;
+            --color-accent-orange: #E07B3C;
+            --color-divider: #1F3D63;
+
+            /* Schriften */
+            --font-stack-sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                               Roboto, "Helvetica Neue", Arial, sans-serif;
+
+            /* Layout */
+            --max-content-width: 1100px;
+            --spacing-section: 80px;
+            --spacing-block: 40px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-stack-sans);
+            background-color: var(--color-bg-deep);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .section-inner {
+            max-width: var(--max-content-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .section-1 {
+            position: relative;
+            min-height: 80vh;
+            padding-bottom: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .header-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(22, 42, 69, 0.0) 0%,
+                rgba(22, 42, 69, 0.85) 100%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .section-1 .section-inner {
+            z-index: 2;
+        }
+
+        .header-headline {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--color-text-primary);
+            margin: 0;
+        }
+
+        .header-subheadline {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.4;
+            color: var(--color-accent-yellow);
+            margin: 8px 0 0 0;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            color: var(--color-text-secondary);
+            line-height: 0;
+            font-size: 28px;
+            animation: scroll-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-pulse {
+            0%, 100% { opacity: 0.5; }
+            50%      { opacity: 1.0; }
+        }
+
+        @media (max-width: 767px) {
+            .header-headline { font-size: 36px; }
+            .header-subheadline { font-size: 16px; }
+        }
+
+        .content {
+            background-color: var(--color-bg-deep);
+        }
+
+        /* Sinnabsatz */
+        .section-intro {
+            margin-bottom: var(--spacing-section);
+        }
+
+        .section-intro p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+            margin: 0 0 var(--spacing-block) 0;
+            max-width: 720px;
+        }
+
+        .section-intro p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .section-intro .lead-paragraph {
+            font-size: 19px;
+            color: var(--color-text-primary);
+        }
+
+        .section-intro .reading-time {
+            font-size: 14px;
+            color: var(--color-text-muted);
+            margin-top: var(--spacing-block);
+            font-style: normal;
+        }
+
+        /* Bedienungshinweis */
+        .section-instruction {
+            background-color: var(--color-bg-mid);
+            border-left: 3px solid var(--color-accent-yellow);
+            padding: 24px 28px;
+            margin-bottom: var(--spacing-section);
+            max-width: 720px;
+        }
+
+        .section-instruction p {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-primary);
+        }
+
+        @media (max-width: 767px) {
+            .section-intro p {
+                font-size: 16px;
+            }
+
+            .section-intro .lead-paragraph {
+                font-size: 18px;
+            }
+
+            .section-instruction {
+                padding: 20px 22px;
+            }
+        }
+
+        /* Vier-Block-Übersicht */
+        .section-overview {
+            background-color: var(--color-bg-mid);
+            padding: var(--spacing-section) 0;
+            margin-bottom: 0;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            column-gap: 30px;
+            row-gap: 30px;
+        }
+
+        .overview-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .overview-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .overview-block h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-accent-yellow);
+            line-height: 1.3;
+            margin: 0 0 12px 0;
+        }
+
+        .overview-block p {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @media (max-width: 899px) {
+            .overview-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 599px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .content-body {
+            padding-top: var(--spacing-section);
+            padding-bottom: var(--spacing-section);
+        }
+
+        /* ========== Schaubild-Sektion ========== */
+
+        .section-schaubild {
+            background-color: var(--color-bg-mid);
+            padding: var(--spacing-section) 0;
+        }
+
+        /* ---------- Schritt-Indikator ---------- */
+
+        .step-indicator {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 60px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+            width: 90px;
+        }
+
+        .step-circle {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--color-text-muted);
+            transition: background-color 200ms ease, transform 200ms ease;
+        }
+
+        .step.is-active .step-circle {
+            background-color: var(--color-accent-yellow);
+            transform: scale(1.5);
+        }
+
+        .step-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 14px;
+            text-align: center;
+            line-height: 1.2;
+            transition: color 200ms ease;
+        }
+
+        .step.is-active .step-label {
+            color: var(--color-accent-yellow);
+        }
+
+        .step-connector {
+            flex: 0 0 auto;
+            width: 30px;
+            height: 1px;
+            background-color: var(--color-text-muted);
+            margin-top: 6px;
+            align-self: flex-start;
+        }
+
+        /* ---------- Schaubild-Wrapper mit Heute-Marker ---------- */
+
+        .schaubild-wrapper {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 60px auto;
+            padding-right: 120px;
+        }
+
+        .schaubild {
+            position: relative;
+        }
+
+        .schaubild-inner {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .layer-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.2;
+            transition: color 200ms ease;
+        }
+
+        /* ---------- Erklärfeld ---------- */
+
+        .explanation-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 300ms ease;
+            margin-bottom: 40px;
+        }
+
+        .explanation-panel.is-open {
+            max-height: 1500px;
+        }
+
+        .explanation-content {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 32px;
+            padding: 32px;
+            background-color: var(--color-bg-deep);
+            border-radius: 6px;
+            border-left: 3px solid var(--color-accent-yellow);
+        }
+
+        .explanation-image {
+            align-self: start;
+        }
+
+        .explanation-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .explanation-image-placeholder {
+            background-color: var(--color-bg-mid);
+            border: 1px dashed var(--color-text-muted);
+            border-radius: 4px;
+            padding: 32px 20px;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 13px;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .explanation-text {
+            color: var(--color-text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .explanation-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin: 0 0 4px 0;
+            line-height: 1.2;
+        }
+
+        .explanation-meta {
+            font-size: 13px;
+            color: var(--color-accent-yellow);
+            margin: 0 0 20px 0;
+            font-weight: 600;
+        }
+
+        .explanation-text p {
+            margin: 0 0 14px 0;
+        }
+
+        .explanation-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .explanation-text strong {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .explanation-example {
+            margin-top: 18px !important;
+            padding-top: 14px;
+            border-top: 1px solid var(--color-divider);
+            font-size: 14px;
+        }
+
+        /* ---------- Schicht-Reihenfolge-Liste ---------- */
+
+        .schicht-list {
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        .schicht-item {
+            transition: color 200ms ease;
+        }
+
+        .schicht-item.is-active {
+            color: var(--color-accent-yellow);
+            font-weight: 600;
+        }
+
+        .schicht-separator {
+            margin: 0 12px;
+            color: var(--color-text-muted);
+        }
+
+        /* ---------- Responsive ---------- */
+
+        @media (max-width: 899px) {
+            .step-indicator {
+                gap: 0;
+                flex-wrap: wrap;
+            }
+
+            .step {
+                width: 70px;
+            }
+
+            .step-connector {
+                width: 16px;
+            }
+
+            .schaubild-wrapper {
+                padding-right: 0;
+            }
+
+            .timeline {
+                display: none;
+            }
+
+            .explanation-content {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+
+            .explanation-image-placeholder {
+                padding: 24px 16px;
+            }
+        }
+
+        @media (max-width: 599px) {
+            .step-label {
+                display: none;
+            }
+
+            .step-circle {
+                width: 12px;
+                height: 12px;
+            }
+
+            .schaubild-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .layer-regel {
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .layer-ki {
+                padding: 20px;
+            }
+
+            .schicht-list {
+                font-size: 13px;
+            }
+
+            .schicht-separator {
+                margin: 0 8px;
+            }
+        }
+
+        /* Bedienungshinweis innerhalb der Schaubild-Sektion: kompakterer Abstand zum Schritt-Indikator */
+        .section-schaubild .section-instruction {
+            margin-bottom: 40px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== Schicht-Farbarchitektur: außen dunkel, innen hell-bis-Eisblau ========== */
+
+        .layer-ki {
+            background-color: var(--color-bg-deep);
+            border: 1px solid var(--color-text-muted);
+            border-radius: 6px;
+            padding: 28px;
+            cursor: pointer;
+            transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+        }
+
+        .layer-regel {
+            background-color: var(--color-bg-light);
+            border: 1px solid var(--color-text-muted);
+            border-radius: 6px;
+            padding: 24px 20px;
+            cursor: pointer;
+            transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+            min-height: 220px;
+        }
+
+        .layer-ml {
+            background-color: #2F5A8C;
+            border: 1px solid var(--color-text-muted);
+            border-radius: 6px;
+            padding: 24px 20px;
+            cursor: pointer;
+            transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+        }
+
+        .layer-dl {
+            background-color: #4B82B5;
+            border: 1px solid var(--color-text-secondary);
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+        }
+
+        .layer-gen {
+            background-color: var(--color-eisblau, #C9E0EE);
+            border: 1px solid var(--color-text-muted);
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 14px;
+            cursor: pointer;
+            transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+        }
+
+        /* Label-Farben: Default ruhig in zur Box passender Farbe */
+
+        .layer-ki > .layer-label,
+        .layer-regel > .layer-label,
+        .layer-ml > .layer-label {
+            color: var(--color-text-secondary);
+        }
+
+        .layer-dl > .layer-label,
+        .layer-gen > .layer-label {
+            color: var(--color-bg-deep);
+        }
+
+        /* Aktiv-Zustand: gelber Rahmen + Glow, Schicht-Farbe bleibt erhalten */
+
+        .layer-ki.is-active,
+        .layer-regel.is-active,
+        .layer-ml.is-active,
+        .layer-dl.is-active,
+        .layer-gen.is-active {
+            border: 2px solid var(--color-accent-yellow);
+            box-shadow: 0 0 16px rgba(232, 226, 38, 0.4);
+        }
+
+        /* Aktiv-Zustand: nur dunkle Schichten wechseln auf Gelb */
+
+        .layer-ki.is-active > .layer-label,
+        .layer-regel.is-active > .layer-label,
+        .layer-ml.is-active > .layer-label {
+            color: var(--color-accent-yellow);
+        }
+
+        /* Bei DL und Generativ bleibt das Label im aktiven Zustand dunkel — der gelbe Rahmen ist Markierung genug */
+        .layer-dl.is-active > .layer-label,
+        .layer-gen.is-active > .layer-label {
+            color: var(--color-bg-deep);
+        }
+
+        /* Default-Dimming der nicht-aktiven Boxen */
+
+        .layer-ki.is-dimmed,
+        .layer-regel.is-dimmed,
+        .layer-ml.is-dimmed,
+        .layer-dl.is-dimmed,
+        .layer-gen.is-dimmed {
+            opacity: 0.65;
+        }
+
+        /* ========== Vertikale Zeitleiste rechts neben dem Schaubild ========== */
+
+        .timeline {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 110px;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .timeline-axis {
+            position: absolute;
+            top: 0;
+            bottom: 24px;
+            left: 12px;
+            width: 1px;
+            background-color: var(--color-text-secondary);
+        }
+
+        .timeline-mark {
+            position: absolute;
+            left: 0;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            transform: translateY(-50%);
+        }
+
+        /* Vertikale Positionierung der fünf Marken auf der Achse */
+        .timeline-mark[data-mark="ki"]    { top: 7%; }
+        .timeline-mark[data-mark="regel"] { top: 25%; }
+        .timeline-mark[data-mark="ml"]    { top: 42%; }
+        .timeline-mark[data-mark="dl"]    { top: 58%; }
+        .timeline-mark[data-mark="gen"]   { top: 78%; }
+
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--color-bg-mid);
+            border: 1.5px solid var(--color-text-secondary);
+            flex: 0 0 auto;
+            margin-left: 8px;
+            transition: background-color 200ms ease, border-color 200ms ease;
+        }
+
+        .timeline-line {
+            flex: 0 0 auto;
+            width: 0;
+        }
+
+        .timeline-year {
+            margin-left: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            line-height: 1;
+            transition: color 200ms ease;
+            flex: 0 0 auto;
+        }
+
+        /* Aktiv-Zustand auf der Zeitleiste */
+
+        .timeline-mark.is-active .timeline-dot {
+            background-color: var(--color-accent-yellow);
+            border-color: var(--color-accent-yellow);
+        }
+
+        .timeline-mark.is-active .timeline-year {
+            color: var(--color-accent-yellow);
+        }
+
+        /* HEUTE-Marker am unteren Ende */
+
+        .timeline-heute {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .timeline-heute-line {
+            width: 18px;
+            height: 2px;
+            background-color: var(--color-accent-yellow);
+            margin-left: 4px;
+            flex: 0 0 auto;
+        }
+
+        .timeline-heute-label {
+            margin-left: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-accent-yellow);
+            letter-spacing: 0.15em;
+            line-height: 1;
+            flex: 0 0 auto;
+        }
+
+        /* Erklärfeld-Inhalt: Fade-Wechsel zwischen Schichten */
+
+        .explanation-content {
+            transition: opacity 200ms ease;
+        }
+
+        .explanation-content.is-fading {
+            opacity: 0;
+        }
+
+        /* Verbindungslinien in der Zeitleiste werden in dieser Version nicht genutzt */
+        .timeline-line {
+            display: none;
+        }
+
+        /* ========== Vergleichstabelle ========== */
+
+        .section-compare {
+            margin-bottom: var(--spacing-section);
+        }
+
+        .compare-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+        }
+
+        .compare-intro {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin: 0 0 40px 0;
+            max-width: 720px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .compare-table thead th {
+            background-color: var(--color-bg-mid);
+            color: var(--color-text-primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 2px solid var(--color-accent-yellow);
+        }
+
+        .compare-table tbody th {
+            background-color: var(--color-bg-mid);
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            padding: 16px;
+            border-bottom: 1px solid var(--color-divider);
+            width: 200px;
+        }
+
+        .compare-table td {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 16px;
+            border-bottom: 1px solid var(--color-divider);
+            vertical-align: top;
+        }
+
+        .compare-table tbody tr:last-child th,
+        .compare-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Hervorhebung der mittleren Zeile (die wichtigste laut Hinweis) */
+        .compare-table tbody tr:nth-child(2) td {
+            color: var(--color-text-primary);
+            font-weight: 600;
+        }
+
+        .compare-hint {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            font-style: italic;
+            line-height: 1.5;
+            margin: 0;
+            max-width: 720px;
+        }
+
+        /* ----- Mobile: Tabelle wird zu drei Karten pro Frage ----- */
+
+        @media (max-width: 767px) {
+            .compare-table {
+                display: block;
+            }
+
+            .compare-table thead {
+                display: none;
+            }
+
+            .compare-table tbody {
+                display: block;
+            }
+
+            .compare-table tbody tr {
+                display: block;
+                background-color: var(--color-bg-mid);
+                border-radius: 6px;
+                padding: 20px;
+                margin-bottom: 16px;
+            }
+
+            .compare-table tbody tr:last-child {
+                margin-bottom: 0;
+            }
+
+            .compare-table tbody th {
+                display: block;
+                background-color: transparent;
+                color: var(--color-accent-yellow);
+                font-size: 14px;
+                font-weight: 700;
+                line-height: 1.3;
+                padding: 0 0 16px 0;
+                border-bottom: 1px solid var(--color-divider);
+                margin-bottom: 12px;
+                width: auto;
+            }
+
+            .compare-table tbody td {
+                display: block;
+                background-color: transparent;
+                color: var(--color-text-primary);
+                font-size: 14px;
+                line-height: 1.5;
+                padding: 10px 0 0 0;
+                border-bottom: none;
+            }
+
+            /* Schicht-Bezeichnung über jedem Wert auf Mobile */
+            .compare-table tbody td::before {
+                content: attr(data-column-label);
+                display: block;
+                font-size: 11px;
+                font-weight: 700;
+                color: var(--color-text-muted);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                margin-bottom: 4px;
+            }
+
+            /* In der mittleren Zeile bleibt der Inhalt hervorgehoben */
+            .compare-table tbody tr:nth-child(2) td {
+                font-weight: 700;
+            }
+        }
+
+        /* ========== Quiz-Sektion ========== */
+
+        .section-quiz {
+            background-color: var(--color-bg-mid);
+            padding: var(--spacing-section) 0;
+        }
+
+        .quiz-container {
+            max-width: var(--max-content-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .quiz-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin: 0 0 16px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--color-accent-yellow);
+            display: inline-block;
+        }
+
+        .quiz-intro {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            margin: 0 0 48px 0;
+            max-width: 720px;
+        }
+
+        /* Quiz-Schritt-Indikator */
+
+        .quiz-step-indicator {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 56px;
+        }
+
+        .quiz-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 0 0 auto;
+            width: 96px;
+            cursor: pointer;
+        }
+
+        .quiz-step-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--color-bg-light);
+            border: 1.5px solid var(--color-text-muted);
+            color: var(--color-text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+
+        .quiz-step.is-active .quiz-step-circle {
+            background-color: var(--color-accent-yellow);
+            border-color: var(--color-accent-yellow);
+            color: var(--color-bg-deep);
+        }
+
+        .quiz-step-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 12px;
+            text-align: center;
+            line-height: 1.2;
+            transition: color 200ms ease;
+        }
+
+        .quiz-step.is-active .quiz-step-label {
+            color: var(--color-accent-yellow);
+        }
+
+        .quiz-step:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .quiz-step-connector {
+            flex: 0 0 auto;
+            width: 24px;
+            height: 1px;
+            background-color: var(--color-text-muted);
+            margin-top: 14px;
+            align-self: flex-start;
+        }
+
+        /* Quiz-Frage-Container */
+
+        .quiz-question {
+            display: none;
+        }
+
+        .quiz-question.is-active {
+            display: block;
+        }
+
+        .quiz-question-meta {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 0 0 12px 0;
+        }
+
+        .quiz-question-task {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            line-height: 1.4;
+            margin: 0 0 24px 0;
+            max-width: 720px;
+        }
+
+        .quiz-answer-area {
+            background-color: var(--color-bg-deep);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .quiz-answer-placeholder {
+            color: var(--color-text-muted);
+            font-size: 14px;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Erläuterungs-Bereich mit Fade-In (analog Schaubild-Erklärfeld) */
+
+        .quiz-explanation {
+            background-color: var(--color-bg-deep);
+            border-left: 3px solid var(--color-accent-yellow);
+            border-radius: 6px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            color: var(--color-text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 300ms ease, transform 300ms ease;
+            display: none;
+        }
+
+        .quiz-explanation.is-revealed {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quiz-explanation p {
+            margin: 0 0 12px 0;
+        }
+
+        .quiz-explanation p:last-child {
+            margin: 0;
+        }
+
+        /* Quiz-Buttons */
+
+        .quiz-actions {
+            margin-bottom: 32px;
+        }
+
+        .quiz-button-primary,
+        .quiz-button-secondary {
+            font-family: var(--font-stack-sans);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            border-radius: 4px;
+            padding: 12px 24px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+        }
+
+        .quiz-button-primary {
+            background-color: var(--color-accent-yellow);
+            color: var(--color-bg-deep);
+            border-color: var(--color-accent-yellow);
+        }
+
+        .quiz-button-primary:hover {
+            background-color: transparent;
+            color: var(--color-accent-yellow);
+        }
+
+        .quiz-button-secondary {
+            background-color: transparent;
+            color: var(--color-text-secondary);
+            border-color: var(--color-text-muted);
+        }
+
+        .quiz-button-secondary:hover {
+            color: var(--color-text-primary);
+            border-color: var(--color-text-secondary);
+        }
+
+        .quiz-button-primary:disabled,
+        .quiz-button-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Quiz-Navigation */
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-divider);
+        }
+
+        .quiz-nav-button {
+            font-family: var(--font-stack-sans);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: color 200ms ease, opacity 200ms ease;
+        }
+
+        .quiz-nav-button:hover {
+            color: var(--color-accent-yellow);
+        }
+
+        .quiz-nav-button.is-hidden {
+            visibility: hidden;
+        }
+
+        .quiz-nav-button.is-finish {
+            color: var(--color-accent-yellow);
+        }
+
+        /* Mobile-Anpassungen Quiz */
+
+        @media (max-width: 767px) {
+            .quiz-step-indicator {
+                flex-wrap: wrap;
+            }
+
+            .quiz-step {
+                width: 72px;
+            }
+
+            .quiz-step-connector {
+                width: 12px;
+            }
+        }
+
+        @media (max-width: 599px) {
+            .quiz-step-label {
+                display: none;
+            }
+
+            .quiz-nav {
+                flex-direction: column-reverse;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .quiz-nav-button {
+                width: 100%;
+                padding: 12px;
+                background-color: var(--color-bg-deep);
+                border-radius: 4px;
+            }
+
+            .quiz-nav-button.is-hidden {
+                display: none;
+                visibility: visible;
+            }
+        }
+
+        /* A1 — Generische Eingabe-Sperre nach Prüfen */
+        .quiz-answer-area.is-locked {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* A2 — Initial-Render ohne Fade-Animation */
+        .quiz-explanation.is-no-transition {
+            transition: none;
+        }
+
+        /* ========== Quiz Frage 1 — Drag-and-Drop ========== */
+
+        .q1-drag-source {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+            min-height: 80px;
+            padding: 16px;
+            background-color: var(--color-bg-mid);
+            border: 1px dashed var(--color-text-muted);
+            border-radius: 6px;
+        }
+
+        .q1-drag-card {
+            background-color: var(--color-bg-light);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-text-muted);
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease, transform 200ms ease;
+        }
+
+        .q1-drag-card:hover {
+            border-color: var(--color-text-secondary);
+        }
+
+        .q1-drag-card:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q1-drag-card.is-selected {
+            border-color: var(--color-accent-yellow);
+            background-color: rgba(232, 226, 38, 0.15);
+        }
+
+        .q1-drag-card.is-dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+        }
+
+        .q1-drag-card.is-correct {
+            border-color: var(--color-accent-green);
+            background-color: rgba(124, 201, 122, 0.15);
+        }
+
+        .q1-drag-card.is-incorrect {
+            border-color: var(--color-accent-orange);
+            background-color: rgba(224, 123, 60, 0.15);
+        }
+
+        .q1-drop-zones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .q1-drop-zone {
+            background-color: var(--color-bg-mid);
+            border: 2px dashed var(--color-text-muted);
+            border-radius: 6px;
+            padding: 16px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q1-drop-zone.is-dragover {
+            border-color: var(--color-accent-yellow);
+            background-color: rgba(232, 226, 38, 0.08);
+        }
+
+        .q1-drop-zone.is-filled {
+            border-style: solid;
+        }
+
+        .q1-drop-zone-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 12px;
+        }
+
+        .q1-drop-zone-slot {
+            flex: 1 1 auto;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .q1-drop-zone-slot .q1-drag-card {
+            width: 100%;
+        }
+
+        .q1-drop-zone-hint {
+            display: none;
+            margin-top: 10px;
+            padding-top: 8px;
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--color-accent-green);
+            border-top: 1px solid var(--color-divider);
+        }
+
+        .q1-drop-zone-hint.is-visible {
+            display: block;
+        }
+
+        @media (max-width: 767px) {
+            .q1-drop-zones {
+                grid-template-columns: 1fr;
+            }
+
+            .q1-drop-zone {
+                min-height: auto;
+            }
+
+            .q1-drag-card {
+                cursor: pointer;
+                width: 100%;
+            }
+        }
+
+        /* ========== Quiz Frage 2 — Single-Choice ========== */
+
+        .q2-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .q2-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background-color: var(--color-bg-light);
+            border: 2px solid var(--color-text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q2-option:hover {
+            border-color: var(--color-text-secondary);
+        }
+
+        .q2-option:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q2-option.is-selected {
+            border-color: var(--color-accent-yellow);
+            background-color: rgba(232, 226, 38, 0.08);
+        }
+
+        /* is-correct-answer: dezenter grüner Rahmen — wird sichtbar, wenn der Lernende
+           falsch lag und die richtige Antwort dezent markiert wird */
+        .q2-option.is-correct-answer {
+            border-color: var(--color-accent-green);
+        }
+
+        /* is-correct: volle Aktiv-Markierung (Hintergrund + Rahmen) — überschreibt
+           is-correct-answer auf demselben Element, wenn der Lernende korrekt war */
+        .q2-option.is-correct {
+            border-color: var(--color-accent-green);
+            background-color: rgba(124, 201, 122, 0.15);
+        }
+
+        .q2-option.is-incorrect {
+            border-color: var(--color-accent-orange);
+            background-color: rgba(224, 123, 60, 0.15);
+        }
+
+        .q2-option-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--color-text-muted);
+            background-color: transparent;
+            flex: 0 0 auto;
+            position: relative;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q2-option-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--color-accent-yellow);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 200ms ease, background-color 200ms ease;
+        }
+
+        .q2-option.is-selected .q2-option-indicator {
+            border-color: var(--color-accent-yellow);
+        }
+
+        .q2-option.is-selected .q2-option-indicator::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .q2-option.is-correct .q2-option-indicator {
+            border-color: var(--color-accent-green);
+        }
+
+        .q2-option.is-correct .q2-option-indicator::after {
+            background-color: var(--color-accent-green);
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .q2-option.is-incorrect .q2-option-indicator {
+            border-color: var(--color-accent-orange);
+        }
+
+        .q2-option.is-incorrect .q2-option-indicator::after {
+            background-color: var(--color-accent-orange);
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .q2-option-text {
+            flex: 1 1 auto;
+            font-size: 15px;
+            line-height: 1.4;
+            color: var(--color-text-primary);
+        }
+
+        @media (max-width: 599px) {
+            .q2-option {
+                padding: 12px 16px;
+                gap: 12px;
+            }
+
+            .q2-option-indicator {
+                width: 20px;
+                height: 20px;
+            }
+
+            .q2-option-indicator::after {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        /* ========== Quiz Frage 3 — Reihenfolge ========== */
+
+        .q3-order-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .q3-order-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 16px;
+            background-color: var(--color-bg-light);
+            border: 2px solid var(--color-text-muted);
+            border-radius: 6px;
+            cursor: grab;
+            user-select: none;
+            touch-action: manipulation;
+            transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease;
+        }
+
+        .q3-order-item:hover {
+            border-color: var(--color-text-secondary);
+        }
+
+        .q3-order-item:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q3-order-item.is-dragging {
+            opacity: 0.4;
+            cursor: grabbing;
+        }
+
+        .q3-order-item.is-correct {
+            border-color: var(--color-accent-green);
+            background-color: rgba(124, 201, 122, 0.15);
+        }
+
+        .q3-order-item.is-incorrect {
+            border-color: var(--color-accent-orange);
+            background-color: rgba(224, 123, 60, 0.15);
+        }
+
+        /* Einfüge-Indikator als Pseudo-Element — horizontale gelbe Linie zwischen Items */
+        .q3-order-item.is-drop-above::before,
+        .q3-order-item.is-drop-below::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--color-accent-yellow);
+            box-shadow: 0 0 8px rgba(232, 226, 38, 0.6);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .q3-order-item.is-drop-above::before {
+            top: -6px;
+        }
+
+        .q3-order-item.is-drop-below::after {
+            bottom: -6px;
+        }
+
+        .q3-order-item-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .q3-order-item-position {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--color-bg-mid);
+            border: 1.5px solid var(--color-text-muted);
+            color: var(--color-text-primary);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+            transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+        }
+
+        .q3-order-item.is-correct .q3-order-item-position {
+            background-color: var(--color-accent-green);
+            border-color: var(--color-accent-green);
+            color: var(--color-bg-deep);
+        }
+
+        .q3-order-item.is-incorrect .q3-order-item-position {
+            background-color: var(--color-accent-orange);
+            border-color: var(--color-accent-orange);
+            color: var(--color-bg-deep);
+        }
+
+        .q3-order-item-text {
+            flex: 1 1 auto;
+            font-size: 15px;
+            line-height: 1.4;
+            color: var(--color-text-primary);
+        }
+
+        .q3-order-item-controls {
+            display: none;
+            gap: 4px;
+            flex: 0 0 auto;
+        }
+
+        .q3-order-item-arrow {
+            width: 32px;
+            height: 32px;
+            background-color: transparent;
+            border: 1px solid var(--color-text-muted);
+            color: var(--color-text-secondary);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 200ms ease, color 200ms ease, opacity 200ms ease;
+        }
+
+        .q3-order-item-arrow:hover {
+            border-color: var(--color-text-secondary);
+            color: var(--color-text-primary);
+        }
+
+        .q3-order-item-arrow:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q3-order-item-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .q3-order-item-correct-hint {
+            display: none;
+            margin-top: 6px;
+            padding-left: 44px;
+            font-size: 12px;
+            color: var(--color-accent-green);
+            line-height: 1.35;
+        }
+
+        .q3-order-item.is-incorrect .q3-order-item-correct-hint {
+            display: block;
+        }
+
+        @media (max-width: 767px) {
+            .q3-order-item {
+                cursor: pointer;
+            }
+
+            .q3-order-item-controls {
+                display: flex;
+            }
+        }
+
+        /* ========== Quiz Frage 4 — Multiple-Choice ========== */
+
+        .q4-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .q4-option {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 20px;
+            background-color: var(--color-bg-light);
+            border: 2px solid var(--color-text-muted);
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q4-option:hover {
+            border-color: var(--color-text-secondary);
+        }
+
+        .q4-option:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q4-option.is-selected {
+            border-color: var(--color-accent-yellow);
+            background-color: rgba(232, 226, 38, 0.08);
+        }
+
+        .q4-option.is-correct {
+            border-color: var(--color-accent-green);
+            background-color: rgba(124, 201, 122, 0.15);
+        }
+
+        .q4-option.is-incorrect {
+            border-color: var(--color-accent-orange);
+            background-color: rgba(224, 123, 60, 0.15);
+        }
+
+        /* is-missed: korrekt, aber nicht angekreuzt — dezenter grüner Rand wie is-correct-answer
+           plus eine Hinweis-Zeile am Fuß */
+        .q4-option.is-missed {
+            border-color: var(--color-accent-green);
+        }
+
+        .q4-option-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .q4-option-indicator {
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            border: 2px solid var(--color-text-muted);
+            background-color: transparent;
+            flex: 0 0 auto;
+            position: relative;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q4-option-indicator::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background-color: var(--color-accent-yellow);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 200ms ease, background-color 200ms ease;
+        }
+
+        .q4-option.is-selected .q4-option-indicator {
+            border-color: var(--color-accent-yellow);
+        }
+
+        .q4-option.is-selected .q4-option-indicator::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .q4-option.is-correct .q4-option-indicator {
+            border-color: var(--color-accent-green);
+        }
+
+        .q4-option.is-correct .q4-option-indicator::after {
+            background-color: var(--color-accent-green);
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .q4-option.is-incorrect .q4-option-indicator {
+            border-color: var(--color-accent-orange);
+        }
+
+        .q4-option.is-incorrect .q4-option-indicator::after {
+            background-color: var(--color-accent-orange);
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* is-missed: Quadrat bleibt leer (kein Häkchen), nur grüner Rand */
+        .q4-option.is-missed .q4-option-indicator {
+            border-color: var(--color-accent-green);
+        }
+
+        .q4-option-text {
+            flex: 1 1 auto;
+            font-size: 15px;
+            line-height: 1.4;
+            color: var(--color-text-primary);
+        }
+
+        .q4-option-hint {
+            display: none;
+            margin-top: 10px;
+            padding-top: 8px;
+            padding-left: 40px;
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--color-accent-green);
+            border-top: 1px solid var(--color-divider);
+        }
+
+        .q4-option.is-missed .q4-option-hint {
+            display: block;
+        }
+
+        @media (max-width: 599px) {
+            .q4-option {
+                padding: 12px 16px;
+            }
+
+            .q4-option-row {
+                gap: 12px;
+            }
+
+            .q4-option-indicator {
+                width: 20px;
+                height: 20px;
+            }
+
+            .q4-option-indicator::after {
+                width: 8px;
+                height: 8px;
+            }
+
+            .q4-option-hint {
+                padding-left: 32px;
+            }
+        }
+
+        /* ========== Quiz Frage 5 — Lückentext ========== */
+
+        .q5-statements {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .q5-statement {
+            padding: 20px 24px;
+            background-color: var(--color-bg-light);
+            border-radius: 6px;
+        }
+
+        .q5-statement-text {
+            margin: 0;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--color-text-primary);
+        }
+
+        /* Lücke: inline-flex damit sie im Textfluss bleibt */
+        .q5-gap {
+            position: relative;
+            display: inline-flex;
+            vertical-align: middle;
+        }
+
+        .q5-gap-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            background-color: var(--color-bg-deep);
+            color: var(--color-text-primary);
+            border: 2px dashed var(--color-accent-yellow);
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.3;
+            text-align: left;
+            transition: border-color 200ms ease, background-color 200ms ease;
+        }
+
+        .q5-gap[data-gap-id="gap1"] .q5-gap-trigger { min-width: 160px; }
+        .q5-gap[data-gap-id="gap2"] .q5-gap-trigger { min-width: 190px; }
+        .q5-gap[data-gap-id="gap3"] .q5-gap-trigger { min-width: 240px; }
+
+        .q5-gap-trigger:hover {
+            background-color: var(--color-bg-mid);
+        }
+
+        .q5-gap-trigger:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        .q5-gap.is-filled .q5-gap-trigger {
+            border-style: solid;
+        }
+
+        .q5-gap.is-correct .q5-gap-trigger {
+            border-color: var(--color-accent-green);
+            background-color: rgba(124, 201, 122, 0.15);
+            border-style: solid;
+        }
+
+        .q5-gap.is-incorrect .q5-gap-trigger {
+            border-color: var(--color-accent-orange);
+            background-color: rgba(224, 123, 60, 0.15);
+            border-style: solid;
+        }
+
+        .q5-gap-value {
+            flex: 1 1 auto;
+        }
+
+        .q5-gap-arrow {
+            flex: 0 0 auto;
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            transition: transform 200ms ease;
+        }
+
+        .q5-gap.is-open .q5-gap-arrow {
+            transform: rotate(180deg);
+        }
+
+        .q5-gap-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 100%;
+            margin: 0;
+            padding: 4px 0;
+            list-style: none;
+            background-color: var(--color-bg-deep);
+            border: 1px solid var(--color-text-muted);
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            display: none;
+            max-height: 240px;
+            overflow-y: auto;
+        }
+
+        .q5-gap.is-open .q5-gap-dropdown {
+            display: block;
+        }
+
+        .q5-gap-option {
+            padding: 8px 14px;
+            color: var(--color-text-primary);
+            font-size: 14px;
+            line-height: 1.4;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 150ms ease;
+        }
+
+        .q5-gap-option:hover,
+        .q5-gap-option.is-highlighted {
+            background-color: var(--color-bg-mid);
+        }
+
+        .q5-gap-option.is-selected {
+            color: var(--color-accent-yellow);
+            font-weight: 600;
+        }
+
+        .q5-statement-hint {
+            display: none;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--color-divider);
+            font-size: 13px;
+            color: var(--color-accent-green);
+            line-height: 1.4;
+        }
+
+        .q5-statement-hint.is-visible {
+            display: block;
+        }
+
+        @media (max-width: 599px) {
+            .q5-statement {
+                padding: 16px 18px;
+            }
+
+            .q5-statement-text {
+                font-size: 15px;
+                line-height: 2;
+            }
+
+            .q5-gap-option {
+                padding: 10px 14px;
+                font-size: 16px;
+                white-space: normal;
+            }
+
+            .q5-gap-dropdown {
+                min-width: 90vw;
+                max-width: 90vw;
+            }
+        }
+
+        /* ========== Quiz Abschluss-Reflexion (6g) ========== */
+
+        .quiz-completion {
+            display: none;
+        }
+
+        .quiz-completion.is-active {
+            display: block;
+        }
+
+        .quiz-completion-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin: 0 0 24px 0;
+        }
+
+        .quiz-completion-reflection {
+            font-size: 17px;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            background-color: var(--color-bg-light);
+            border-left: 3px solid var(--color-accent-yellow);
+            padding: 20px 24px;
+            border-radius: 6px;
+            margin: 0 0 32px 0;
+        }
+
+        .quiz-completion-actions {
+            margin-bottom: 32px;
+        }
+
+        .quiz-restart-button {
+            font-family: var(--font-stack-sans);
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            background-color: var(--color-accent-yellow);
+            color: var(--color-bg-deep);
+            border: 2px solid var(--color-accent-yellow);
+            border-radius: 4px;
+            padding: 14px 32px;
+            cursor: pointer;
+            transition: background-color 200ms ease, color 200ms ease;
+        }
+
+        .quiz-restart-button:hover {
+            background-color: transparent;
+            color: var(--color-accent-yellow);
+        }
+
+        .quiz-restart-button:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        /* C2 — is-answered: dezente Markierung im Schritt-Indikator */
+
+        .quiz-step.is-answered .quiz-step-circle {
+            background-color: rgba(124, 201, 122, 0.15);
+            border-color: var(--color-accent-green);
+        }
+
+        /* Aktiver Schritt überschreibt is-answered: bleibt Akzent-Gelb */
+        .quiz-step.is-answered.is-active .quiz-step-circle {
+            background-color: var(--color-accent-yellow);
+            border-color: var(--color-accent-yellow);
+            color: var(--color-bg-deep);
+        }
+
+        /* ========== Verdichtungssätze (Schritt 7 Teil 1) ========== */
+
+        .section-distillation {
+            background-color: var(--color-bg-deep);
+            padding: var(--spacing-section) 0;
+        }
+
+        .distillation-container {
+            max-width: var(--max-content-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .distillation-heading {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin: 0 0 48px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--color-accent-yellow);
+            display: inline-block;
+        }
+
+        .distillation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 720px;
+        }
+
+        .distillation-statement {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            line-height: 1.35;
+            margin: 0;
+            padding-left: 20px;
+            border-left: 3px solid var(--color-accent-yellow);
+        }
+
+        .distillation-detail {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+            margin: 12px 0 0 0;
+            padding-left: 23px;
+        }
+
+        @media (max-width: 767px) {
+            .distillation-statement {
+                font-size: 19px;
+            }
+
+            .distillation-detail {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 599px) {
+            .distillation-statement {
+                padding-left: 16px;
+            }
+
+            .distillation-detail {
+                padding-left: 19px;
+            }
+        }
+
+        /* ========== Module-Footer (Schritt 7 Teil 2) ========== */
+
+        .module-footer {
+            background-color: var(--color-bg-deep);
+            padding: 48px 24px 64px;
+            border-top: 1px solid var(--color-divider);
+        }
+
+        .module-footer-container {
+            max-width: var(--max-content-width);
+            margin: 0 auto;
+        }
+
+        .module-footer-meta {
+            font-size: 13px;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .module-footer-link-block {
+            margin: 24px 0 0 0;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+        }
+
+        .module-footer-link {
+            color: var(--color-accent-yellow);
+            text-decoration: none;
+            transition: color 200ms ease;
+        }
+
+        .module-footer-link:hover {
+            text-decoration: underline;
+        }
+
+        .module-footer-link:focus-visible {
+            outline: 2px solid var(--color-accent-yellow);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 767px) {
+            .module-footer {
+                padding: 32px 16px 48px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="section-1">
+        <img src="assets/ml.png" alt="" class="header-image">
+        <div class="header-overlay"></div>
+        <div class="section-inner">
+            <h1 class="header-headline">Was ist Künstliche Intelligenz überhaupt?</h1>
+            <p class="header-subheadline">Vier Schichten, ein Begriff — und warum die Unterscheidung im Behördenalltag zählt.</p>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">↓</div>
+    </section>
+
+    <main class="content">
+        <section class="section-overview">
+            <div class="section-inner">
+                <div class="overview-grid">
+
+                    <div class="overview-block">
+                        <svg class="overview-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="20" cy="20" r="14"/>
+                            <line x1="20" y1="6" x2="20" y2="34"/>
+                            <line x1="6" y1="20" x2="34" y2="20"/>
+                            <polygon points="20,13 23,20 20,27 17,20" fill="currentColor" stroke="none"/>
+                        </svg>
+                        <h3>Lernziel</h3>
+                        <p>Sie unterscheiden vier Schichten Künstlicher Intelligenz und ordnen alltägliche Anwendungen der jeweils richtigen zu.</p>
+                    </div>
+
+                    <div class="overview-block">
+                        <svg class="overview-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="8" y1="13" x2="32" y2="13"/>
+                            <line x1="8" y1="20" x2="32" y2="20"/>
+                            <line x1="8" y1="27" x2="32" y2="27"/>
+                        </svg>
+                        <h3>Welche Inhalte erwarten mich?</h3>
+                        <p>Ein interaktives Schichten-Schaubild, eine Vergleichstabelle und ein kurzes Selbst-Quiz mit fünf Fragen.</p>
+                    </div>
+
+                    <div class="overview-block">
+                        <svg class="overview-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="20" cy="20" r="14"/>
+                            <circle cx="20" cy="20" r="9"/>
+                            <circle cx="20" cy="20" r="4"/>
+                        </svg>
+                        <h3>Was werde ich erreichen?</h3>
+                        <p>Sie können einschätzen, was hinter dem Begriff „KI" steht — und welcher Schicht eine konkrete Anwendung in Ihrem Arbeitsalltag zuzuordnen ist.</p>
+                    </div>
+
+                    <div class="overview-block">
+                        <svg class="overview-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="10,21 18,29 30,13"/>
+                        </svg>
+                        <h3>Voraussetzungen</h3>
+                        <p>Keine. Das Modul richtet sich an alle, die sich dem Begriff KI strukturiert nähern wollen.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div class="section-inner content-body">
+            <section class="section-intro">
+                <p class="lead-paragraph">Stellen Sie sich einen ganz normalen Arbeitstag vor. In der Morgenbesprechung fällt der Satz: „Da müssen wir mal schauen, ob die KI das nicht übernehmen kann." Eine Stunde später erwähnt eine Kollegin beiläufig, ihr Schrifterkennungs-Programm sei „auch so eine KI". Mittags diskutiert das Team über eine Lagebild-Software, von der es heißt, sie nutze KI zur Mustererkennung. Und abends steht in den Nachrichten, dass „eine KI" einen ganzen Presseartikel geschrieben habe.</p>
+                <p>Vier Mal „KI" an einem Tag — und vier völlig verschiedene Systeme. Die Schrifterkennung hat aus Millionen Beispielen gelernt, welche Linien welchen Buchstaben ergeben. Die Lagebild-Software erkennt Muster in historischen Falldaten. Der Presseartikel entstand, indem ein System Wort für Wort das wahrscheinlichste nächste Wort berechnet hat. Und im Hintergrund laufen seit Jahren stille Systeme mit, die nach starren Regeln Fristen wachen, Wiedervorlagen auslösen und Verjährungen melden. Alle vier werden „KI" genannt — und das ist nicht falsch. Aber es ist auch nicht präzise.</p>
+                <p>Wer im Behördenalltag mit solchen Systemen zu tun hat, sollte unterscheiden können, womit er es zu tun hat. Sonst werden Werkzeuge mit sehr unterschiedlichen Eigenschaften und sehr unterschiedlichen Risiken in einen Topf geworfen — und ein Fristenwächter wird mit derselben Vorsicht behandelt wie ein Textgenerator, oder umgekehrt.</p>
+                <p>Dieses Modul ordnet ein. Sie sehen in einem Schaubild, wie sich vier Schichten ineinanderfügen: regelbasierte Systeme, maschinelles Lernen, Deep Learning und generative KI. Jede Schicht hat ihre Zeit und ihre Stärken — und alle vier sind heute noch im Einsatz, oft nebeneinander. Im Anschluss erwartet Sie die Lernreise „Mit KI verantwortlich arbeiten". Dort geht es um die innerste Schicht — die generative KI — und um die Frage, wie Sie mit ihren Antworten sorgfältig umgehen.</p>
+                <p>Eines zieht sich durch alle Schichten: Kein System trifft die fachliche Entscheidung. Die Systeme folgen Regeln, rechnen, erkennen, erzeugen — die Bewertung, die Einordnung und die Verantwortung bleiben bei Ihnen.</p>
+                <p class="reading-time">Lesezeit: etwa 4 Minuten · interaktives Schaubild und kurzes Quiz</p>
+            </section>
+
+        </div>
+
+        <section class="section-schaubild">
+            <div class="section-inner">
+
+                <section class="section-instruction">
+                    <p>Klicken Sie nacheinander auf die vier Schichten — von außen nach innen. Unterhalb des Schaubilds erscheint jeweils eine kurze Erläuterung mit einem Beispiel aus dem Polizeialltag.</p>
+                </section>
+
+                <!-- Schritt-Indikator -->
+                <div class="step-indicator" aria-hidden="true">
+                    <div class="step" data-step="1">
+                        <div class="step-circle"></div>
+                        <div class="step-label">KI</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle"></div>
+                        <div class="step-label">Regelbasiert</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle"></div>
+                        <div class="step-label">ML</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle"></div>
+                        <div class="step-label">Deep Learning</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-step="5">
+                        <div class="step-circle"></div>
+                        <div class="step-label">Generativ</div>
+                    </div>
+                </div>
+
+                <!-- Schaubild mit "Heute"-Strich -->
+                <div class="schaubild-wrapper">
+                    <div class="schaubild">
+
+                        <!-- Äußerste Box: KI -->
+                        <div class="layer-ki" data-layer="ki">
+                            <div class="layer-label">Künstliche Intelligenz</div>
+
+                            <div class="schaubild-inner">
+
+                                <!-- Geschwister 1: Regelbasiert -->
+                                <div class="layer-regel" data-layer="regel">
+                                    <div class="layer-label">Regelbasiert</div>
+                                </div>
+
+                                <!-- Geschwister 2: ML-Stapel -->
+                                <div class="layer-ml" data-layer="ml">
+                                    <div class="layer-label">Maschinelles Lernen</div>
+
+                                    <div class="layer-dl" data-layer="dl">
+                                        <div class="layer-label">Deep Learning</div>
+
+                                        <div class="layer-gen" data-layer="gen">
+                                            <div class="layer-label">Generativ</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Vertikale Zeitleiste rechts neben dem Schaubild -->
+                    <div class="timeline" aria-hidden="true">
+                        <div class="timeline-axis"></div>
+                        <div class="timeline-mark" data-mark="ki">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-year">1956</div>
+                        </div>
+                        <div class="timeline-mark" data-mark="regel">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-year">1960er</div>
+                        </div>
+                        <div class="timeline-mark" data-mark="ml">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-year">1990er</div>
+                        </div>
+                        <div class="timeline-mark" data-mark="dl">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-year">2012</div>
+                        </div>
+                        <div class="timeline-mark" data-mark="gen">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-line"></div>
+                            <div class="timeline-year">2017</div>
+                        </div>
+                        <div class="timeline-heute">
+                            <div class="timeline-heute-line"></div>
+                            <div class="timeline-heute-label">HEUTE</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Erklärfeld (hardgecodet: KI) -->
+                <div class="explanation-panel is-open" data-active-layer="ki">
+                    <div class="explanation-content">
+                        <div class="explanation-image">
+                            <!-- Kein Bild für KI-Schicht — die Außenbox ist der visuelle Anker. -->
+                            <div class="explanation-image-placeholder">
+                                <span>Die Außenbox des Schaubilds ist der visuelle Anker dieser Schicht.</span>
+                            </div>
+                        </div>
+                        <div class="explanation-text">
+                            <h3 class="explanation-title">Künstliche Intelligenz</h3>
+                            <p class="explanation-meta">Begriff geprägt 1956 auf der Dartmouth-Konferenz</p>
+
+                            <p>Künstliche Intelligenz ist ein Sammelbegriff für Computer-Systeme, die Aufgaben übernehmen, die früher menschliches Denken erforderten. Der Begriff ist weit — und älter als die meisten vermuten.</p>
+
+                            <p>Es gibt nicht die eine Funktionsweise. Unter „KI" fallen sehr verschiedene Bauweisen: Systeme, die festen Regeln folgen, Systeme, die aus Daten Muster gewinnen, und Systeme, die neue Inhalte erzeugen. Was sie verbindet, ist nicht die Technik, sondern der Anspruch — Maschinen sollen leisten, was sonst Menschen tun.</p>
+
+                            <p><strong>Wichtig zur Abgrenzung:</strong> „Algorithmus" und „KI" sind nicht dasselbe. Algorithmen sind Rechenanweisungen und stecken in jedem Computerprogramm. KI ist enger gefasst: Systeme, die etwas leisten, das früher menschliches Denken erforderte.</p>
+
+                            <p class="explanation-example"><strong>Aus der Polizeibehörde:</strong> Wenn von „KI-Einsatz" gesprochen wird, kann sehr Verschiedenes gemeint sein — von der automatischen Fristberechnung im Vorgang bis zur Zusammenfassung umfangreicher Akten. Die Rückfrage lautet immer: welche Art?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schicht-Reihenfolge-Liste -->
+                <div class="schicht-list">
+                    <span class="schicht-item">Künstliche Intelligenz</span>
+                    <span class="schicht-separator">·</span>
+                    <span class="schicht-item">Regelbasiert</span>
+                    <span class="schicht-separator">·</span>
+                    <span class="schicht-item">Maschinelles Lernen</span>
+                    <span class="schicht-separator">·</span>
+                    <span class="schicht-item">Deep Learning</span>
+                    <span class="schicht-separator">·</span>
+                    <span class="schicht-item">Generativ</span>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="section-inner content-body">
+            <section class="section-compare">
+                <h2 class="compare-title">Die vier Schichten im direkten Vergleich</h2>
+                <p class="compare-intro">Drei Eigenschaften unterscheiden die vier Schichten am stärksten. Wenn Sie die Tabelle nach rechts lesen, wird das System mit jeder Spalte leistungsfähiger — und gleichzeitig weniger nachvollziehbar.</p>
+
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th class="compare-row-label">Frage</th>
+                            <th>Regelbasiert</th>
+                            <th>Maschinelles Lernen</th>
+                            <th>Deep Learning</th>
+                            <th>Generativ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th class="compare-row-label" scope="row" data-question="Was lernt das System?">Was lernt das System?</th>
+                            <td data-column-label="Regelbasiert">Nichts</td>
+                            <td data-column-label="Maschinelles Lernen">Muster in strukturierten Daten mit vorab festgelegten Merkmalen</td>
+                            <td data-column-label="Deep Learning">Muster in unstrukturierten Daten ohne menschlich vorgegebene Merkmale</td>
+                            <td data-column-label="Generativ">Statistische Zusammenhänge zwischen Wortbausteinen</td>
+                        </tr>
+                        <tr>
+                            <th class="compare-row-label" scope="row" data-question="Wie nachvollziehbar ist das Ergebnis?">Wie nachvollziehbar ist das Ergebnis?</th>
+                            <td data-column-label="Regelbasiert">Vollständig</td>
+                            <td data-column-label="Maschinelles Lernen">Teilweise</td>
+                            <td data-column-label="Deep Learning">Kaum</td>
+                            <td data-column-label="Generativ">Nicht</td>
+                        </tr>
+                        <tr>
+                            <th class="compare-row-label" scope="row" data-question="Was kommt heraus?">Was kommt heraus?</th>
+                            <td data-column-label="Regelbasiert">Eindeutige reproduzierbare Antwort</td>
+                            <td data-column-label="Maschinelles Lernen">Eng definiertes Ergebnis (Klassifikation, Entscheidungsbaum)</td>
+                            <td data-column-label="Deep Learning">Auswertung unstrukturierter Daten (Gesicht, Text aus Handschrift)</td>
+                            <td data-column-label="Generativ">Synthetisch neu erzeugter Inhalt</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="compare-hint">Je weniger nachvollziehbar ein System arbeitet, desto sorgfältiger muss die menschliche Prüfung sein.</p>
+            </section>
+        </div>
+
+        <section class="section-quiz">
+            <div class="quiz-container">
+                <h2 class="quiz-heading">Quiz zur Selbstprüfung</h2>
+                <p class="quiz-intro">Fünf Fragen zur Selbstprüfung. Jede Frage hat ein eigenes Format. Es gibt keine Punktzahl und keine Note — bei jeder Frage erhalten Sie eine Erläuterung, auch wenn Ihre Antwort richtig war.</p>
+
+                <div class="quiz-step-indicator">
+                    <div class="quiz-step" data-question-index="0" role="button" tabindex="0" aria-label="Zu Frage 1 von 5 – Zuordnung springen">
+                        <div class="quiz-step-circle">1</div>
+                        <div class="quiz-step-label">Zuordnen</div>
+                    </div>
+                    <div class="quiz-step-connector"></div>
+                    <div class="quiz-step" data-question-index="1" role="button" tabindex="0" aria-label="Zu Frage 2 von 5 – Auswahl springen">
+                        <div class="quiz-step-circle">2</div>
+                        <div class="quiz-step-label">Wählen</div>
+                    </div>
+                    <div class="quiz-step-connector"></div>
+                    <div class="quiz-step" data-question-index="2" role="button" tabindex="0" aria-label="Zu Frage 3 von 5 – Reihenfolge springen">
+                        <div class="quiz-step-circle">3</div>
+                        <div class="quiz-step-label">Ordnen</div>
+                    </div>
+                    <div class="quiz-step-connector"></div>
+                    <div class="quiz-step" data-question-index="3" role="button" tabindex="0" aria-label="Zu Frage 4 von 5 – Prüfung springen">
+                        <div class="quiz-step-circle">4</div>
+                        <div class="quiz-step-label">Prüfen</div>
+                    </div>
+                    <div class="quiz-step-connector"></div>
+                    <div class="quiz-step" data-question-index="4" role="button" tabindex="0" aria-label="Zu Frage 5 von 5 – Ergänzung springen">
+                        <div class="quiz-step-circle">5</div>
+                        <div class="quiz-step-label">Ergänzen</div>
+                    </div>
+                </div>
+
+                <div class="quiz-question" data-question-id="q1">
+                    <p class="quiz-question-meta">Frage 1 von 5 · Zuordnung</p>
+                    <h3 class="quiz-question-task">Ordnen Sie jedes Beispiel der passenden KI-Schicht zu.</h3>
+                    <div class="quiz-answer-area">
+                        <div class="q1-drag-source" aria-label="Beispiel-Karten zum Zuordnen"></div>
+                        <div class="q1-drop-zones">
+                            <div class="q1-drop-zone" data-zone-id="regelbasiert">
+                                <div class="q1-drop-zone-label">Regelbasiert</div>
+                                <div class="q1-drop-zone-slot"></div>
+                                <div class="q1-drop-zone-hint"></div>
+                            </div>
+                            <div class="q1-drop-zone" data-zone-id="ml">
+                                <div class="q1-drop-zone-label">Maschinelles Lernen</div>
+                                <div class="q1-drop-zone-slot"></div>
+                                <div class="q1-drop-zone-hint"></div>
+                            </div>
+                            <div class="q1-drop-zone" data-zone-id="dl">
+                                <div class="q1-drop-zone-label">Deep Learning</div>
+                                <div class="q1-drop-zone-slot"></div>
+                                <div class="q1-drop-zone-hint"></div>
+                            </div>
+                            <div class="q1-drop-zone" data-zone-id="generativ">
+                                <div class="q1-drop-zone-label">Generative KI</div>
+                                <div class="q1-drop-zone-slot"></div>
+                                <div class="q1-drop-zone-hint"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-explanation">
+                        <p>Diese vier Anwendungen sind die im Schaubild gezeigten Beispiele. Sie machen sichtbar, dass alle vier Schichten heute parallel im Behördenalltag vorkommen — vom regelgesteuerten Fristenwächter bis zur generativen Aktenzusammenfassung. Wer ein neues KI-System bewertet, beginnt damit, es einer dieser Schichten zuzuordnen.</p>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="quiz-button-primary quiz-button-check" type="button" data-mode="check">Antworten prüfen</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-nav-prev" type="button">← Zurück</button>
+                        <button class="quiz-nav-button quiz-nav-next" type="button">Weiter →</button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" data-question-id="q2">
+                    <p class="quiz-question-meta">Frage 2 von 5 · Auswahl</p>
+                    <h3 class="quiz-question-task">Welche der folgenden Aussagen beschreibt das Funktionsprinzip einer generativen KI korrekt?</h3>
+                    <div class="quiz-answer-area">
+                        <div class="q2-options" role="radiogroup" aria-label="Antwortoptionen"></div>
+                    </div>
+                    <div class="quiz-explanation">
+                        <p>Eine generative KI berechnet das wahrscheinlichste nächste Wort, basierend auf statistischen Zusammenhängen in den Texten, mit denen sie trainiert wurde. Sie sucht nicht, sie schließt nicht, sie prüft keine Quellen. Genau deshalb können ihre Antworten flüssig klingen und trotzdem sachlich falsch sein — diese Eigenschaft heißt „Halluzination" und wird in der folgenden Lernreise „Mit KI verantwortlich arbeiten" vertieft.</p>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="quiz-button-primary quiz-button-check" type="button" data-mode="check">Antworten prüfen</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-nav-prev" type="button">← Zurück</button>
+                        <button class="quiz-nav-button quiz-nav-next" type="button">Weiter →</button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" data-question-id="q3">
+                    <p class="quiz-question-meta">Frage 3 von 5 · Reihenfolge</p>
+                    <h3 class="quiz-question-task">Bringen Sie die vier Schichten in die Reihenfolge ihrer historischen Entstehung — von der ältesten bis zur jüngsten.</h3>
+                    <div class="quiz-answer-area">
+                        <ol class="q3-order-list" aria-label="Schichten in chronologischer Reihenfolge"></ol>
+                    </div>
+                    <div class="quiz-explanation">
+                        <p>Die vier Schichten sind nacheinander entstanden, jede aufbauend auf den Möglichkeiten der vorigen — regelbasiert seit den 1950er Jahren, maschinelles Lernen seit den 1990er Jahren breiter im Einsatz, Deep Learning seit etwa 2012 durchgebrochen, generative KI seit etwa 2022 öffentlich präsent. Wichtig: Keine dieser Schichten hat die älteren abgelöst. Sie existieren alle weiterhin, oft im selben Behördenalltag.</p>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="quiz-button-primary quiz-button-check" type="button" data-mode="check">Antworten prüfen</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-nav-prev" type="button">← Zurück</button>
+                        <button class="quiz-nav-button quiz-nav-next" type="button">Weiter →</button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" data-question-id="q4">
+                    <p class="quiz-question-meta">Frage 4 von 5 · Prüfung</p>
+                    <h3 class="quiz-question-task">Welche der folgenden Aussagen über regelbasierte Systeme treffen zu? Mehrere Antworten können richtig sein.</h3>
+                    <div class="quiz-answer-area">
+                        <div class="q4-options" role="group" aria-label="Aussagen zum Auswählen"></div>
+                    </div>
+                    <div class="quiz-explanation">
+                        <p>Regelbasierte Systeme folgen festen Regeln, arbeiten deterministisch (gleicher Input → gleicher Output) und sind in ihrer Logik vollständig sichtbar. Sie lernen nicht und erzeugen nichts Neues — das sind Merkmale späterer Schichten. Im Behördenkontext sind regelbasierte Systeme besonders wertvoll, wo Nachvollziehbarkeit zwingend ist: Fristen, Berechnungen, formale Prüfungen.</p>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="quiz-button-primary quiz-button-check" type="button" data-mode="check">Antworten prüfen</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-nav-prev" type="button">← Zurück</button>
+                        <button class="quiz-nav-button quiz-nav-next" type="button">Weiter →</button>
+                    </div>
+                </div>
+
+                <div class="quiz-completion">
+                    <h3 class="quiz-completion-heading">Sie haben das Quiz abgeschlossen.</h3>
+                    <p class="quiz-completion-reflection">Eine Frage zum Mitnehmen: Welche der vier Schichten begegnet Ihnen in Ihrer eigenen Arbeit bereits — und wussten Sie bisher, mit welcher Schicht Sie es zu tun haben?</p>
+                    <div class="quiz-completion-actions">
+                        <button class="quiz-restart-button" type="button">Quiz neu starten</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-completion-back" type="button">← Zurück</button>
+                    </div>
+                </div>
+
+                <div class="quiz-question" data-question-id="q5">
+                    <p class="quiz-question-meta">Frage 5 von 5 · Ergänzung</p>
+                    <h3 class="quiz-question-task">Vervollständigen Sie die folgenden Aussagen. Wählen Sie für jede Lücke den passenden Begriff aus.</h3>
+                    <div class="quiz-answer-area">
+                        <div class="q5-statements">
+                            <div class="q5-statement" data-statement-id="s1">
+                                <div class="q5-statement-text">Ein System, dessen Logik vollständig im Programmcode nachlesbar ist, gehört zur Schicht der <span class="q5-gap" data-gap-id="gap1"><button class="q5-gap-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="q5-gap-value">— bitte wählen —</span><span class="q5-gap-arrow" aria-hidden="true">▾</span></button><ul class="q5-gap-dropdown" role="listbox" aria-label="Optionen für Lücke 1"></ul></span> Systeme.</div>
+                                <div class="q5-statement-hint"></div>
+                            </div>
+
+                            <div class="q5-statement" data-statement-id="s2">
+                                <div class="q5-statement-text">Wenn ein System aus Millionen Beispielen selbstständig Muster in Bildern oder Handschriften erkennt, ohne dass ein Mensch die Merkmale vorgibt, handelt es sich um <span class="q5-gap" data-gap-id="gap2"><button class="q5-gap-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="q5-gap-value">— bitte wählen —</span><span class="q5-gap-arrow" aria-hidden="true">▾</span></button><ul class="q5-gap-dropdown" role="listbox" aria-label="Optionen für Lücke 2"></ul></span>.</div>
+                                <div class="q5-statement-hint"></div>
+                            </div>
+
+                            <div class="q5-statement" data-statement-id="s3">
+                                <div class="q5-statement-text">Die Aussage „Alle vier Schichten existieren heute nebeneinander" ist <span class="q5-gap" data-gap-id="gap3"><button class="q5-gap-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="q5-gap-value">— bitte wählen —</span><span class="q5-gap-arrow" aria-hidden="true">▾</span></button><ul class="q5-gap-dropdown" role="listbox" aria-label="Optionen für Lücke 3"></ul></span>.</div>
+                                <div class="q5-statement-hint"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-explanation">
+                        <p>Die drei Lücken prüfen die drei zentralen Beobachtungen dieses Moduls: Regelbasierte Systeme zeichnen sich durch ihre vollständige Nachvollziehbarkeit aus. Deep Learning unterscheidet sich von klassischem maschinellem Lernen dadurch, dass die Merkmale nicht vom Menschen vorgegeben werden. Und keine der älteren Schichten ist durch die jüngeren abgelöst — sie laufen heute parallel im Behördenalltag.</p>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="quiz-button-primary quiz-button-check" type="button" data-mode="check">Antworten prüfen</button>
+                    </div>
+                    <div class="quiz-nav">
+                        <button class="quiz-nav-button quiz-nav-prev" type="button">← Zurück</button>
+                        <button class="quiz-nav-button quiz-nav-next" type="button">Weiter →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-distillation">
+            <div class="distillation-container">
+                <h2 class="distillation-heading">Drei Sätze zum Mitnehmen</h2>
+                <div class="distillation-list">
+                    <div class="distillation-item">
+                        <p class="distillation-statement">KI ist ein Sammelbegriff, kein einzelnes System.</p>
+                        <p class="distillation-detail">Hinter dem Wort „KI" stehen vier Schichten mit unterschiedlichen Funktionsprinzipien — regelbasierte Systeme, maschinelles Lernen, Deep Learning, generative KI. Sie kennen jetzt den Unterschied.</p>
+                    </div>
+                    <div class="distillation-item">
+                        <p class="distillation-statement">Je leistungsfähiger ein System, desto weniger durchschaubar seine Logik.</p>
+                        <p class="distillation-detail">Regelbasierte Systeme sind vollständig nachlesbar, generative dagegen statistische Black Boxes. In der Behörde ist diese Asymmetrie keine Nebensache — sie entscheidet, wo welche Schicht überhaupt eingesetzt werden darf.</p>
+                    </div>
+                    <div class="distillation-item">
+                        <p class="distillation-statement">Kein System trifft die fachliche Entscheidung.</p>
+                        <p class="distillation-detail">KI-Systeme berechnen, schlagen vor, sortieren, verdichten. Die Entscheidung trifft weiterhin der Mensch. Diese zu verantworten ist nicht delegierbar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="module-footer">
+        <div class="module-footer-container">
+            <p class="module-footer-meta">
+                Lernmodul „Was ist Künstliche Intelligenz überhaupt?"<br>
+                LAFP NRW · Version 1.0 · Mai 2026
+            </p>
+            <p class="module-footer-link-block">
+                Im Anschluss empfohlen: <a class="module-footer-link" href="https://ki-lernreise.netlify.app/" target="_blank" rel="noopener noreferrer">Mit KI verantwortlich arbeiten — Lernreise</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ===== Konfiguration =====
+        const STORAGE_KEY = 'ki-modul-aktive-schicht';
+        const DEFAULT_LAYER = 'ki';
+        const LAYERS = ['ki', 'regel', 'ml', 'dl', 'gen'];
+
+        // Mapping Schicht -> Schritt-Nummer (für Schritt-Indikator)
+        const STEP_FOR_LAYER = {
+            'ki': '1',
+            'regel': '2',
+            'ml': '3',
+            'dl': '4',
+            'gen': '5'
+        };
+
+        // Erklärtexte für alle fünf Schichten
+        const EXPLANATIONS = {
+            'ki': {
+                title: 'Künstliche Intelligenz',
+                meta: 'Begriff geprägt 1956 auf der Dartmouth-Konferenz',
+                image: null,
+                paragraphs: [
+                    'Künstliche Intelligenz ist ein Sammelbegriff für Computer-Systeme, die Aufgaben übernehmen, die früher menschliches Denken erforderten. Der Begriff ist weit — und älter als die meisten vermuten.',
+                    'Es gibt nicht die eine Funktionsweise. Unter „KI" fallen sehr verschiedene Bauweisen: Systeme, die festen Regeln folgen, Systeme, die aus Daten Muster gewinnen, und Systeme, die neue Inhalte erzeugen. Was sie verbindet, ist nicht die Technik, sondern der Anspruch — Maschinen sollen leisten, was sonst Menschen tun.',
+                    '<strong>Wichtig zur Abgrenzung:</strong> „Algorithmus" und „KI" sind nicht dasselbe. Algorithmen sind Rechenanweisungen und stecken in jedem Computerprogramm. KI ist enger gefasst: Systeme, die etwas leisten, das früher menschliches Denken erforderte.'
+                ],
+                example: '<strong>Aus der Polizeibehörde:</strong> Wenn von „KI-Einsatz" gesprochen wird, kann sehr Verschiedenes gemeint sein — von der automatischen Fristberechnung im Vorgang bis zur Zusammenfassung umfangreicher Akten. Die Rückfrage lautet immer: welche Art?'
+            },
+            'regel': {
+                title: 'Regelbasierte Systeme',
+                meta: 'Ab den späten 1950er Jahren, Blütezeit in den 1980ern',
+                image: 'assets/regelbasiert.png',
+                paragraphs: [
+                    'Die älteste Form von KI. Ein Mensch — meist eine Fachkraft mit Domänenwissen — formuliert das Wissen als Wenn-Dann-Regeln. Das System wendet diese Regeln an und liefert Ergebnisse.',
+                    'Das Wissen liegt offen in Regeln vor: Wenn Bedingung X erfüllt ist, dann führe Aktion Y aus. Hunderte oder tausende solcher Regeln können kombiniert werden. Das System lernt nichts dazu — es arbeitet exakt das ab, was Menschen ihm vorgegeben haben. Die Logik ist nachvollziehbar: Jede Ausgabe lässt sich Schritt für Schritt zurückverfolgen.'
+                ],
+                example: '<strong>Aus der Polizeibehörde:</strong> Ein Vorgangsbearbeitungssystem berechnet automatisch Fristen — Wiedervorlagen, Anhörungsfristen, Verjährungstermine. Wenn eine festgelegte Frist erreicht ist und kein Bearbeitungsschritt erfolgt ist, markiert das System den Vorgang entsprechend. Eine Fachkraft hat die Regeln hinterlegt — das System wendet sie millionenfach an.'
+            },
+            'ml': {
+                title: 'Maschinelles Lernen',
+                meta: 'Begriff ab 1959, breite Anwendung ab den 1990er Jahren',
+                image: 'assets/ml.png',
+                paragraphs: [
+                    'Anders als bei regelbasierten Systemen formuliert hier kein Mensch das Wissen vorab. Das System gewinnt Muster aus großen Datenmengen — und wendet diese Muster auf neue Fälle an.',
+                    'Das System bekommt viele Beispiele aus der Vergangenheit: tausende historische Ereignisse, jeweils mit den dazugehörigen Merkmalen — Ort, Zeit, Art, Umstände. Aus diesen Beispielen erkennt das System statistische Zusammenhänge — etwa welche Kombinationen aus Ort, Tageszeit und Vorgangsart in der Vergangenheit häufig zusammen aufgetreten sind. Auf neue Daten angewendet, kann das System Hinweise auf Bereiche oder Konstellationen geben, die genauer betrachtet werden sollten.',
+                    'Die genaue Regel, nach der das System Muster erkennt, hat niemand explizit hingeschrieben. Sie liegt in den Daten — und ist oft schwerer nachvollziehbar als bei regelbasierten Systemen.'
+                ],
+                example: '<strong>Aus der Polizeibehörde:</strong> In der polizeilichen Lagebild-Auswertung können Systeme historische Daten zu Vorgängen, Einsätzen und Ereignissen auswerten und auf Verdichtungen hinweisen — etwa Bereiche mit einer auffälligen Häufung bestimmter Vorgangsarten. Diese Hinweise sind keine Vorhersagen, sondern Auswertungsergebnisse. Die fachliche Bewertung und die Einsatzentscheidung treffen weiterhin Menschen.'
+            },
+            'dl': {
+                title: 'Deep Learning',
+                meta: 'Konzeptionelle Grundlagen seit den 1940er Jahren, Durchbruch ab 2012',
+                image: 'assets/dl.png',
+                paragraphs: [
+                    'Eine besondere Bauweise innerhalb des Maschinellen Lernens — Muster werden nicht in einem Schritt erkannt, sondern über viele Schichten hinweg zerlegt. Jede Schicht erkennt einen Aspekt; die folgende Schicht baut darauf auf.',
+                    'Das System ist aus zahlreichen miteinander verbundenen Recheneinheiten aufgebaut, lose inspiriert von Nervenzellen. Bei der Schrifterkennung etwa: Die erste Schicht erkennt Striche und Linien. Die nächste erkennt aus Strichen Buchstabenformen. Die nächste erkennt aus Buchstabenformen Wörter. Eine weitere bringt die Wörter in einen lesbaren Zusammenhang.',
+                    'Diese mehrschichtige Verarbeitung macht Deep Learning bei komplexen Aufgaben wie Bildern und Sprache leistungsstärker als klassisches Maschinelles Lernen. Der Preis: Die Logik wird zur Black Box — niemand kann mehr im Detail nachvollziehen, warum das System eine bestimmte Erkennung trifft.'
+                ],
+                example: '<strong>Aus der Polizeibehörde:</strong> Schrifterkennung (OCR) wandelt handschriftliche Vernehmungsprotokolle oder gescannte Altakten in durchsuchbaren Text um. Gerade bei schwer leserlicher Handschrift oder verblichenen Aktenseiten ist das eine erhebliche Erleichterung — bei der Übernahme in den Vorgang bleibt die menschliche Prüfung Pflicht.'
+            },
+            'gen': {
+                title: 'Generative Künstliche Intelligenz',
+                meta: 'Durchbruch ab 2017 (Transformer-Architektur), breite Verfügbarkeit ab 2022',
+                image: 'assets/generativ.png',
+                paragraphs: [
+                    'Innerhalb des Deep Learning eine besondere Spezialisierung: Statt etwas zu klassifizieren oder vorherzusagen, erzeugen diese Systeme neue Inhalte — Texte, Bilder, Audio, Programmcode.',
+                    'Ein generatives Sprachmodell berechnet jeweils das wahrscheinlichste nächste Wort. Es versteht die Welt nicht — es berechnet sie. Das Modell wurde mit riesigen Textmengen trainiert und hat statistische Muster verinnerlicht, mit denen es passende Antworten zusammensetzt.',
+                    'Das Besondere gegenüber den anderen Schichten: Generative KI erzeugt etwas Neues, das es so noch nicht gab. Sie klassifiziert nicht zwischen vorgegebenen Kategorien, sie wendet keine festen Regeln an — sie kombiniert. Genau das macht sie sichtbar und nützlich, aber auch fehleranfällig.'
+                ],
+                example: '<strong>Aus der Polizeibehörde:</strong> Ein Sprachmodell fasst umfangreiche Dokumente zusammen — etwa lange Vernehmungsprotokolle oder mehrhundertseitige Ermittlungsakten. Die Zusammenfassung erleichtert die Recherche in Massendaten. Die Mitarbeiterin oder der Mitarbeiter prüft die Quellen, redigiert das Ergebnis und verantwortet, was im Vorgang verwendet wird.'
+            }
+        };
+
+        // ===== State =====
+        let currentLayer = null;
+        let isFirstClick = true;
+        let fadeTimeoutId = null;
+
+        // ===== DOM-Referenzen =====
+        const schaubild = document.querySelector('.schaubild');
+        const explanationPanel = document.querySelector('.explanation-panel');
+        const explanationContent = document.querySelector('.explanation-content');
+        const timeline = document.querySelector('.timeline');
+        const stepIndicator = document.querySelector('.step-indicator');
+        const schichtList = document.querySelector('.schicht-list');
+
+        // Layer-Elemente (alle fünf Schicht-Boxen)
+        const layerElements = {};
+        LAYERS.forEach(function(layer) {
+            layerElements[layer] = document.querySelector('[data-layer="' + layer + '"]');
+        });
+
+        // ===== Erklärfeld-Rendering =====
+        function renderExplanation(layer) {
+            const data = EXPLANATIONS[layer];
+            if (!data) return;
+
+            // Bild-Bereich
+            let imageHTML;
+            if (data.image) {
+                imageHTML = '<img src="' + data.image + '" alt="">';
+            } else {
+                imageHTML = '<div class="explanation-image-placeholder">' +
+                    '<span>Die Außenbox des Schaubilds ist der visuelle Anker dieser Schicht.</span>' +
+                    '</div>';
+            }
+
+            // Text-Absätze
+            let paragraphsHTML = '';
+            data.paragraphs.forEach(function(p) {
+                paragraphsHTML += '<p>' + p + '</p>';
+            });
+
+            // Behördenbeispiel mit Trennlinie
+            const exampleHTML = '<p class="explanation-example">' + data.example + '</p>';
+
+            // Kompletter Inhalt
+            explanationContent.innerHTML =
+                '<div class="explanation-image">' + imageHTML + '</div>' +
+                '<div class="explanation-text">' +
+                    '<h3 class="explanation-title">' + data.title + '</h3>' +
+                    '<p class="explanation-meta">' + data.meta + '</p>' +
+                    paragraphsHTML +
+                    exampleHTML +
+                '</div>';
+        }
+
+        // ===== Aktive Schicht setzen =====
+        function setActiveLayer(layer, options) {
+            options = options || {};
+            const skipFade = options.skipFade === true;
+
+            if (!LAYERS.includes(layer)) return;
+
+            // Wenn keine echte Änderung: nichts tun
+            if (layer === currentLayer) return;
+
+            const isInitial = currentLayer === null;
+            currentLayer = layer;
+
+            // 1. Schaubild-Boxen: aktive Klasse setzen, andere dimmen
+            LAYERS.forEach(function(l) {
+                const el = layerElements[l];
+                if (!el) return;
+                if (l === layer) {
+                    el.classList.add('is-active');
+                    el.classList.remove('is-dimmed');
+                } else {
+                    el.classList.remove('is-active');
+                    el.classList.add('is-dimmed');
+                }
+            });
+
+            // 2. Zeitleiste: aktive Markierung setzen
+            const allMarks = timeline.querySelectorAll('.timeline-mark');
+            allMarks.forEach(function(mark) {
+                if (mark.dataset.mark === layer) {
+                    mark.classList.add('is-active');
+                } else {
+                    mark.classList.remove('is-active');
+                }
+            });
+
+            // 3. Schritt-Indikator: aktiven Schritt setzen
+            const stepNumber = STEP_FOR_LAYER[layer];
+            const allSteps = stepIndicator.querySelectorAll('.step');
+            allSteps.forEach(function(step) {
+                if (step.dataset.step === stepNumber) {
+                    step.classList.add('is-active');
+                } else {
+                    step.classList.remove('is-active');
+                }
+            });
+
+            // 4. Schicht-Reihenfolge-Liste: aktive Markierung setzen
+            const allItems = schichtList.querySelectorAll('.schicht-item');
+            allItems.forEach(function(item, idx) {
+                if (LAYERS[idx] === layer) {
+                    item.classList.add('is-active');
+                } else {
+                    item.classList.remove('is-active');
+                }
+            });
+
+            // 5. Erklärfeld: Inhalt mit Fade wechseln
+            if (skipFade || isInitial) {
+                if (fadeTimeoutId !== null) {
+                    window.clearTimeout(fadeTimeoutId);
+                    fadeTimeoutId = null;
+                }
+                explanationContent.classList.remove('is-fading');
+                renderExplanation(layer);
+                explanationPanel.classList.add('is-open');
+            } else {
+                if (fadeTimeoutId !== null) {
+                    window.clearTimeout(fadeTimeoutId);
+                }
+                explanationContent.classList.add('is-fading');
+                fadeTimeoutId = window.setTimeout(function() {
+                    renderExplanation(layer);
+                    explanationContent.classList.remove('is-fading');
+                    fadeTimeoutId = null;
+                }, 200);
+            }
+
+            // 6. LocalStorage: aktive Schicht persistieren
+            try {
+                window.localStorage.setItem(STORAGE_KEY, layer);
+            } catch (e) {
+                // LocalStorage nicht verfügbar — Persistenz ist optional, kein Fehler
+            }
+
+            // 7. Mobile: Auto-Scroll zum Erklärfeld beim ersten Klick
+            if (isFirstClick && !isInitial && window.innerWidth < 900) {
+                isFirstClick = false;
+                window.setTimeout(function() {
+                    explanationPanel.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }, 100);
+            } else if (!isInitial) {
+                isFirstClick = false;
+            }
+        }
+
+        // ===== Klick-Handler =====
+        function attachLayerClicks() {
+            LAYERS.forEach(function(layer) {
+                const el = layerElements[layer];
+                if (!el) return;
+                el.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    setActiveLayer(layer);
+                });
+            });
+        }
+
+        // ===== Initialisierung =====
+        function init() {
+            // LocalStorage lesen oder Default
+            let initialLayer = DEFAULT_LAYER;
+            try {
+                const stored = window.localStorage.getItem(STORAGE_KEY);
+                if (stored && LAYERS.includes(stored)) {
+                    initialLayer = stored;
+                }
+            } catch (e) {
+                // LocalStorage nicht verfügbar — Default verwenden
+            }
+
+            attachLayerClicks();
+            setActiveLayer(initialLayer, { skipFade: true });
+        }
+
+        // DOMContentLoaded ist bereits gefeuert, wenn Script am Ende von body steht
+        init();
+    })();
+
+    // ========== Quiz-Sektion (Schritt 6a — Gerüst) ==========
+    (function() {
+        'use strict';
+
+        // ===== Konfiguration =====
+        const STORAGE_KEY = 'was-ist-ki__quiz-state';
+        const QUESTION_IDS = ['q1', 'q2', 'q3', 'q4', 'q5'];
+
+        // Geteilte Helper-Funktion für alle Fragetypen mit zufälliger Reihenfolge
+        function quizShuffle(arr) {
+            const result = arr.slice();
+            for (let i = result.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = result[i];
+                result[i] = result[j];
+                result[j] = tmp;
+            }
+            return result;
+        }
+
+        // Quiz-Daten — Fragetypen-spezifische Felder folgen in 6b–6f
+        const quizData = {
+            q1: {
+                id: 'q1',
+                formatLabel: 'Frage 1 von 5 · Zuordnung',
+                task: null,
+                explanation: null,
+                validate: null,
+                renderAnswerArea: null
+            },
+            q2: {
+                id: 'q2',
+                formatLabel: 'Frage 2 von 5 · Auswahl',
+                task: null,
+                explanation: null,
+                validate: null,
+                renderAnswerArea: null
+            },
+            q3: {
+                id: 'q3',
+                formatLabel: 'Frage 3 von 5 · Reihenfolge',
+                task: null,
+                explanation: null,
+                validate: null,
+                renderAnswerArea: null
+            },
+            q4: {
+                id: 'q4',
+                formatLabel: 'Frage 4 von 5 · Prüfung',
+                task: null,
+                explanation: null,
+                validate: null,
+                renderAnswerArea: null
+            },
+            q5: {
+                id: 'q5',
+                formatLabel: 'Frage 5 von 5 · Ergänzung',
+                task: null,
+                explanation: null,
+                validate: null,
+                renderAnswerArea: null
+            }
+        };
+
+        // ===== State =====
+        function defaultState() {
+            return {
+                currentQuestionIndex: 0,
+                completed: false,
+                answers: {
+                    q1: { answer: null, checked: false },
+                    q2: { answer: null, checked: false },
+                    q3: { answer: null, checked: false },
+                    q4: { answer: null, checked: false },
+                    q5: { answer: null, checked: false }
+                }
+            };
+        }
+
+        let quizState = defaultState();
+        let revealTimeoutId = null;
+
+        // ===== DOM-Referenzen =====
+        const sectionEl = document.querySelector('.section-quiz');
+        if (!sectionEl) return;
+
+        const stepIndicator = sectionEl.querySelector('.quiz-step-indicator');
+        const questionEls = {};
+        QUESTION_IDS.forEach(function(qid) {
+            questionEls[qid] = sectionEl.querySelector('.quiz-question[data-question-id="' + qid + '"]');
+        });
+
+        // ===== Storage =====
+        function loadQuizState() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return defaultState();
+                const parsed = JSON.parse(raw);
+                const state = defaultState();
+                if (typeof parsed.currentQuestionIndex === 'number' &&
+                    parsed.currentQuestionIndex >= 0 &&
+                    parsed.currentQuestionIndex < QUESTION_IDS.length) {
+                    state.currentQuestionIndex = parsed.currentQuestionIndex;
+                }
+                // completed-Flag: Default false (für alte Storage-Stände ohne Feld)
+                if (parsed.completed === true) {
+                    state.completed = true;
+                }
+                if (parsed.answers && typeof parsed.answers === 'object') {
+                    QUESTION_IDS.forEach(function(qid) {
+                        const a = parsed.answers[qid];
+                        if (a && typeof a === 'object') {
+                            state.answers[qid] = {
+                                answer: ('answer' in a) ? a.answer : null,
+                                checked: a.checked === true
+                            };
+                        }
+                    });
+                }
+                return validateLoadedState(state);
+            } catch (e) {
+                return defaultState();
+            }
+        }
+
+        // Defensive Selbstheilung beim Laden:
+        //  (1) checked = true nur akzeptieren, wenn die zugehörige canCheck-Funktion zustimmt
+        //  (2) completed = true nur akzeptieren, wenn mindestens eine Frage geprüft ist —
+        //      sonst ist die Completion-Flag „vergiftet" (z. B. manuell im Storage gesetzt
+        //      bei sonst frischem State) und wird auf false zurückgesetzt.
+        function validateLoadedState(state) {
+            QUESTION_IDS.forEach(function(qid) {
+                const a = state.answers[qid];
+                if (!a || !a.checked) return;
+                const canCheck = quizData[qid] && quizData[qid].canCheck;
+                if (typeof canCheck !== 'function') return; // noch nicht registriert
+                if (!canCheck(a)) {
+                    a.checked = false;
+                }
+            });
+            if (state.completed === true) {
+                const anyChecked = QUESTION_IDS.some(function(qid) {
+                    return state.answers[qid] && state.answers[qid].checked === true;
+                });
+                if (!anyChecked) {
+                    state.completed = false;
+                }
+            }
+            return state;
+        }
+
+        function saveQuizState() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(quizState));
+            } catch (e) {
+                // Persistenz ist optional — kein Fehler
+            }
+        }
+
+        // ===== Rendering =====
+        function renderCurrentQuestion() {
+            const idx = quizState.currentQuestionIndex;
+            const currentId = QUESTION_IDS[idx];
+            const isCompleted = quizState.completed === true;
+
+            // Frage-Container: is-active nur wenn nicht im Completion-Modus
+            QUESTION_IDS.forEach(function(qid) {
+                const el = questionEls[qid];
+                if (!el) return;
+                if (!isCompleted && qid === currentId) {
+                    el.classList.add('is-active');
+                } else {
+                    el.classList.remove('is-active');
+                }
+            });
+
+            // Completion-Container
+            const completionEl = sectionEl.querySelector('.quiz-completion');
+            if (completionEl) {
+                if (isCompleted) {
+                    completionEl.classList.add('is-active');
+                } else {
+                    completionEl.classList.remove('is-active');
+                }
+            }
+
+            // Schritt-Indikator aktualisieren
+            const allSteps = stepIndicator.querySelectorAll('.quiz-step');
+            allSteps.forEach(function(step, stepIdx) {
+                // Aktiver Schritt nur außerhalb des Completion-Modus
+                if (!isCompleted && stepIdx === idx) {
+                    step.classList.add('is-active');
+                } else {
+                    step.classList.remove('is-active');
+                }
+                // is-answered: im Completion-Modus alle markiert; sonst nach checked-Status
+                const qid = QUESTION_IDS[stepIdx];
+                if (isCompleted || quizState.answers[qid].checked) {
+                    step.classList.add('is-answered');
+                } else {
+                    step.classList.remove('is-answered');
+                }
+            });
+
+            // Antwort-Status der aktuellen Frage (nur außerhalb Completion-Modus)
+            if (!isCompleted) {
+                renderQuestionState(currentId);
+                updateCheckButtonState(currentId);
+            }
+
+            // Navigation aktualisieren
+            renderNavigation();
+        }
+
+        function renderQuestionState(qid) {
+            const qEl = questionEls[qid];
+            if (!qEl) return;
+
+            const checked = quizState.answers[qid].checked;
+            const explanation = qEl.querySelector('.quiz-explanation');
+            const button = qEl.querySelector('.quiz-button-check');
+            const answerArea = qEl.querySelector('.quiz-answer-area');
+
+            if (checked) {
+                if (explanation) explanation.classList.add('is-revealed');
+                if (answerArea) answerArea.classList.add('is-locked');
+                if (button) {
+                    button.textContent = 'Erneut versuchen';
+                    button.dataset.mode = 'reset';
+                }
+            } else {
+                if (explanation) explanation.classList.remove('is-revealed');
+                if (answerArea) answerArea.classList.remove('is-locked');
+                if (button) {
+                    button.textContent = 'Antworten prüfen';
+                    button.dataset.mode = 'check';
+                }
+            }
+        }
+
+        function renderNavigation() {
+            const idx = quizState.currentQuestionIndex;
+            const isFirst = idx === 0;
+            const isLast = idx === QUESTION_IDS.length - 1;
+            QUESTION_IDS.forEach(function(qid) {
+                const qEl = questionEls[qid];
+                if (!qEl) return;
+                const prevBtn = qEl.querySelector('.quiz-nav-prev');
+                const nextBtn = qEl.querySelector('.quiz-nav-next');
+                if (prevBtn) {
+                    if (isFirst) prevBtn.classList.add('is-hidden');
+                    else prevBtn.classList.remove('is-hidden');
+                }
+                if (nextBtn) {
+                    if (isLast) {
+                        nextBtn.textContent = 'Quiz abschließen';
+                        nextBtn.classList.add('is-finish');
+                    } else {
+                        nextBtn.textContent = 'Weiter →';
+                        nextBtn.classList.remove('is-finish');
+                    }
+                }
+            });
+        }
+
+        // ===== Aktionen =====
+        function goToQuestion(index) {
+            if (index < 0 || index >= QUESTION_IDS.length) return;
+            // Auch in Completion-Mode klicken → zurück in den Frage-Fluss
+            if (index === quizState.currentQuestionIndex && !quizState.completed) return;
+            quizState.currentQuestionIndex = index;
+            quizState.completed = false;
+            saveQuizState();
+            renderCurrentQuestion();
+        }
+
+        function checkAnswer(qid) {
+            if (revealTimeoutId !== null) {
+                window.clearTimeout(revealTimeoutId);
+                revealTimeoutId = null;
+            }
+            // canCheck-Vorbedingung respektieren (z. B. Q1: alle Karten zugeordnet)
+            const canCheck = quizData[qid].canCheck;
+            if (typeof canCheck === 'function' && !canCheck(quizState.answers[qid])) {
+                return;
+            }
+            quizState.answers[qid].checked = true;
+            saveQuizState();
+            // Fragetyp-spezifische Validierungs-Markierungen anwenden
+            const applyValidation = quizData[qid].applyValidation;
+            if (typeof applyValidation === 'function') {
+                applyValidation();
+            }
+            renderCurrentQuestion();
+        }
+
+        function resetAnswer(qid) {
+            quizState.answers[qid].checked = false;
+            // Fragetyp-spezifischer Reset (löscht Antwort und Validierungs-Markierungen)
+            const reset = quizData[qid].reset;
+            if (typeof reset === 'function') {
+                reset();
+            }
+            saveQuizState();
+            renderCurrentQuestion();
+        }
+
+        function finishQuiz() {
+            quizState.completed = true;
+            saveQuizState();
+            renderCurrentQuestion();
+            // In den Sichtbereich scrollen
+            const completionEl = sectionEl.querySelector('.quiz-completion');
+            if (completionEl) {
+                completionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function restartQuiz() {
+            if (!window.confirm('Möchten Sie das Quiz wirklich neu starten? Alle Ihre Antworten werden gelöscht.')) {
+                return;
+            }
+            // Jede Frage frisch initialisieren
+            QUESTION_IDS.forEach(function(qid) {
+                const initFn = quizData[qid].initAnswer;
+                quizState.answers[qid] = {
+                    answer: typeof initFn === 'function' ? initFn() : null,
+                    checked: false
+                };
+                // Frage-spezifischer Reset: räumt DOM auf (Validierungs-Klassen, Hints)
+                const resetFn = quizData[qid].reset;
+                if (typeof resetFn === 'function') resetFn();
+            });
+            quizState.completed = false;
+            quizState.currentQuestionIndex = 0;
+            saveQuizState();
+            renderCurrentQuestion();
+            // Zum Quiz-Anfang scrollen
+            const headingEl = sectionEl.querySelector('.quiz-heading');
+            if (headingEl) {
+                headingEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // ===== Event-Bindings =====
+        function bindEvents() {
+            // Indikator-Klicks
+            const allSteps = stepIndicator.querySelectorAll('.quiz-step');
+            allSteps.forEach(function(step, idx) {
+                step.addEventListener('click', function() {
+                    goToQuestion(idx);
+                });
+                // A3 — Tastatur-Aktivierung
+                step.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                        e.preventDefault();
+                        goToQuestion(idx);
+                    }
+                });
+            });
+
+            // Abschluss-Reflexion: Restart-Button und "← Zurück"-Button
+            const restartBtn = sectionEl.querySelector('.quiz-restart-button');
+            if (restartBtn) {
+                restartBtn.addEventListener('click', function() {
+                    restartQuiz();
+                });
+            }
+            const completionBackBtn = sectionEl.querySelector('.quiz-completion-back');
+            if (completionBackBtn) {
+                completionBackBtn.addEventListener('click', function() {
+                    quizState.completed = false;
+                    quizState.currentQuestionIndex = QUESTION_IDS.length - 1;
+                    saveQuizState();
+                    renderCurrentQuestion();
+                });
+            }
+
+            // Prüfen / Erneut versuchen / Navigation pro Frage
+            QUESTION_IDS.forEach(function(qid) {
+                const qEl = questionEls[qid];
+                if (!qEl) return;
+                const checkBtn = qEl.querySelector('.quiz-button-check');
+                if (checkBtn) {
+                    checkBtn.addEventListener('click', function() {
+                        if (checkBtn.dataset.mode === 'reset') {
+                            resetAnswer(qid);
+                        } else {
+                            checkAnswer(qid);
+                        }
+                    });
+                }
+                const prevBtn = qEl.querySelector('.quiz-nav-prev');
+                if (prevBtn) {
+                    prevBtn.addEventListener('click', function() {
+                        goToQuestion(quizState.currentQuestionIndex - 1);
+                    });
+                }
+                const nextBtn = qEl.querySelector('.quiz-nav-next');
+                if (nextBtn) {
+                    nextBtn.addEventListener('click', function() {
+                        if (quizState.currentQuestionIndex === QUESTION_IDS.length - 1) {
+                            finishQuiz();
+                        } else {
+                            goToQuestion(quizState.currentQuestionIndex + 1);
+                        }
+                    });
+                }
+            });
+        }
+
+        // ===== updateCheckButtonState =====
+        function updateCheckButtonState(qid) {
+            const qEl = questionEls[qid];
+            if (!qEl) return;
+            const btn = qEl.querySelector('.quiz-button-check');
+            if (!btn) return;
+            const answer = quizState.answers[qid];
+            if (answer.checked) {
+                btn.disabled = false;
+                return;
+            }
+            const canCheck = quizData[qid].canCheck;
+            if (typeof canCheck === 'function') {
+                btn.disabled = !canCheck(answer);
+            } else {
+                btn.disabled = false;
+            }
+        }
+
+        // ========== Frage 1: Drag-and-Drop "Beispiele zur Schicht zuordnen" ==========
+
+        const Q1_CARDS = [
+            { id: 'fristberechnung', text: 'Fristberechnung im Vorgangsbearbeitungssystem', correct: 'regelbasiert' },
+            { id: 'mustererkennung', text: 'Mustererkennung in historischen Falldaten', correct: 'ml' },
+            { id: 'schrifterkennung', text: 'Schrifterkennung in handschriftlichen Vernehmungsprotokollen', correct: 'dl' },
+            { id: 'zusammenfassung', text: 'Zusammenfassung umfangreicher Ermittlungsakten', correct: 'generativ' }
+        ];
+        const Q1_ZONES = ['regelbasiert', 'ml', 'dl', 'generativ'];
+        const q1CardElements = {};
+        let q1Initialized = false;
+        let q1JustDragged = false;  // Flag zum Unterdrücken des Click nach Drag
+        let q1DragResetTimeoutId = null;
+
+        function q1InitAnswer() {
+            return {
+                cardOrder: quizShuffle(Q1_CARDS.map(function(c) { return c.id; })),
+                zoneAssignments: {
+                    regelbasiert: null,
+                    ml: null,
+                    dl: null,
+                    generativ: null
+                }
+            };
+        }
+
+        function q1EnsureAnswer() {
+            const a = quizState.answers.q1.answer;
+            const validIds = Q1_CARDS.map(function(c) { return c.id; });
+            const isValid = a && a.cardOrder && Array.isArray(a.cardOrder) &&
+                a.cardOrder.length === Q1_CARDS.length &&
+                a.cardOrder.every(function(id) { return validIds.indexOf(id) !== -1; }) &&
+                a.zoneAssignments &&
+                Q1_ZONES.every(function(z) { return z in a.zoneAssignments; });
+            if (!isValid) {
+                quizState.answers.q1.answer = q1InitAnswer();
+            }
+        }
+
+        function q1FindCardZone(cardId) {
+            const z = quizState.answers.q1.answer.zoneAssignments;
+            for (let i = 0; i < Q1_ZONES.length; i++) {
+                if (z[Q1_ZONES[i]] === cardId) return Q1_ZONES[i];
+            }
+            return null;
+        }
+
+        function q1ToggleSelection(cardId) {
+            const qEl = questionEls.q1;
+            const card = q1CardElements[cardId];
+            const isSelected = card.classList.contains('is-selected');
+            qEl.querySelectorAll('.q1-drag-card.is-selected').forEach(function(c) {
+                c.classList.remove('is-selected');
+            });
+            if (!isSelected) card.classList.add('is-selected');
+        }
+
+        function q1AssignCard(cardId, targetZone) {
+            if (quizState.answers.q1.checked) return;
+            const state = quizState.answers.q1.answer;
+            // Karte aus jeder Zone entfernen, in der sie aktuell liegt
+            Q1_ZONES.forEach(function(zone) {
+                if (state.zoneAssignments[zone] === cardId) {
+                    state.zoneAssignments[zone] = null;
+                }
+            });
+            if (targetZone) {
+                // Ggf. dort liegende Karte fällt zurück in die Source
+                state.zoneAssignments[targetZone] = cardId;
+            }
+            // Selektionen löschen
+            questionEls.q1.querySelectorAll('.q1-drag-card.is-selected').forEach(function(c) {
+                c.classList.remove('is-selected');
+            });
+            saveQuizState();
+            q1Render();
+            updateCheckButtonState('q1');
+        }
+
+        function q1Render() {
+            const qEl = questionEls.q1;
+            const source = qEl.querySelector('.q1-drag-source');
+            const state = quizState.answers.q1.answer;
+
+            // Karte an korrekte Position bewegen (Source oder Zone-Slot)
+            Q1_CARDS.forEach(function(card) {
+                const el = q1CardElements[card.id];
+                if (!el) return;
+                const zone = q1FindCardZone(card.id);
+                if (zone) {
+                    const slot = qEl.querySelector('[data-zone-id="' + zone + '"] .q1-drop-zone-slot');
+                    if (slot && el.parentElement !== slot) slot.appendChild(el);
+                } else {
+                    if (el.parentElement !== source) source.appendChild(el);
+                }
+            });
+
+            // Reihenfolge in der Source gemäß cardOrder herstellen (nur für unzugewiesene Karten)
+            state.cardOrder.forEach(function(cardId) {
+                const el = q1CardElements[cardId];
+                if (el && el.parentElement === source) {
+                    source.appendChild(el);
+                }
+            });
+
+            // is-filled auf Zonen
+            Q1_ZONES.forEach(function(zone) {
+                const zoneEl = qEl.querySelector('[data-zone-id="' + zone + '"]');
+                if (zoneEl) {
+                    if (state.zoneAssignments[zone]) {
+                        zoneEl.classList.add('is-filled');
+                    } else {
+                        zoneEl.classList.remove('is-filled');
+                    }
+                }
+            });
+
+            // is-correct / is-incorrect zurücksetzen — werden ggf. in applyValidation neu gesetzt
+            Q1_CARDS.forEach(function(card) {
+                const el = q1CardElements[card.id];
+                if (el) {
+                    el.classList.remove('is-correct');
+                    el.classList.remove('is-incorrect');
+                }
+            });
+
+            // Korrektur-Hinweise an Zonen zurücksetzen
+            Q1_ZONES.forEach(function(zone) {
+                const zoneEl = qEl.querySelector('[data-zone-id="' + zone + '"]');
+                if (!zoneEl) return;
+                const hintEl = zoneEl.querySelector('.q1-drop-zone-hint');
+                if (hintEl) {
+                    hintEl.textContent = '';
+                    hintEl.classList.remove('is-visible');
+                }
+            });
+        }
+
+        function q1CanCheck(answerState) {
+            if (!answerState || !answerState.answer) return false;
+            const z = answerState.answer.zoneAssignments;
+            return Q1_ZONES.every(function(zone) { return z[zone] !== null; });
+        }
+
+        function q1ApplyValidation() {
+            Q1_CARDS.forEach(function(card) {
+                const el = q1CardElements[card.id];
+                if (!el) return;
+                const inZone = q1FindCardZone(card.id);
+                if (!inZone) return;
+                if (inZone === card.correct) {
+                    el.classList.add('is-correct');
+                } else {
+                    el.classList.add('is-incorrect');
+                }
+            });
+
+            // A2 — Hinweis "Korrekt wäre …" für jede falsch belegte Zone
+            const qEl = questionEls.q1;
+            if (!qEl) return;
+            const state = quizState.answers.q1.answer;
+            Q1_ZONES.forEach(function(zone) {
+                const zoneEl = qEl.querySelector('[data-zone-id="' + zone + '"]');
+                if (!zoneEl) return;
+                const hintEl = zoneEl.querySelector('.q1-drop-zone-hint');
+                if (!hintEl) return;
+                const correctCard = Q1_CARDS.find(function(c) { return c.correct === zone; });
+                if (!correctCard) return;
+                if (state.zoneAssignments[zone] !== correctCard.id) {
+                    hintEl.textContent = 'Korrekt wäre: ' + correctCard.text;
+                    hintEl.classList.add('is-visible');
+                } else {
+                    hintEl.textContent = '';
+                    hintEl.classList.remove('is-visible');
+                }
+            });
+        }
+
+        function q1Reset() {
+            const oldOrder = quizState.answers.q1.answer.cardOrder;
+            quizState.answers.q1.answer = {
+                cardOrder: oldOrder,
+                zoneAssignments: {
+                    regelbasiert: null,
+                    ml: null,
+                    dl: null,
+                    generativ: null
+                }
+            };
+            q1Render();
+        }
+
+        // canCheck auf Modul-Ebene registrieren, damit validateLoadedState
+        // beim Initial-Laden bereits zugreifen kann (vor q1Init).
+        quizData.q1.canCheck = q1CanCheck;
+        quizData.q1.initAnswer = q1InitAnswer;
+
+        function q1Init() {
+            if (q1Initialized) return;
+            q1EnsureAnswer();
+            saveQuizState();
+
+            const qEl = questionEls.q1;
+            if (!qEl) return;
+            const source = qEl.querySelector('.q1-drag-source');
+            if (!source) return;
+
+            // Karten-Elemente erzeugen
+            Q1_CARDS.forEach(function(card) {
+                const el = document.createElement('div');
+                el.className = 'q1-drag-card';
+                el.setAttribute('draggable', 'true');
+                el.setAttribute('role', 'button');
+                el.setAttribute('tabindex', '0');
+                el.dataset.cardId = card.id;
+                el.dataset.correctZone = card.correct;
+                el.textContent = card.text;
+                q1CardElements[card.id] = el;
+
+                // Drag-Events (Desktop)
+                el.addEventListener('dragstart', function(e) {
+                    if (quizState.answers.q1.checked) {
+                        e.preventDefault();
+                        return;
+                    }
+                    q1JustDragged = true;
+                    e.dataTransfer.setData('text/plain', card.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                    el.classList.add('is-dragging');
+                });
+                el.addEventListener('dragend', function() {
+                    el.classList.remove('is-dragging');
+                    // Flag zurücksetzen — verzögert, damit ein direkt folgender Click ignoriert wird
+                    if (q1DragResetTimeoutId !== null) {
+                        window.clearTimeout(q1DragResetTimeoutId);
+                    }
+                    q1DragResetTimeoutId = window.setTimeout(function() {
+                        q1JustDragged = false;
+                        q1DragResetTimeoutId = null;
+                    }, 100);
+                });
+
+                // Klick / Tap: zugewiesene Karte zurücknehmen oder Selektion umschalten
+                el.addEventListener('click', function() {
+                    if (quizState.answers.q1.checked) return;
+                    // Click direkt nach Drag ignorieren
+                    if (q1JustDragged) return;
+                    const zone = q1FindCardZone(card.id);
+                    if (zone) {
+                        q1AssignCard(card.id, null);
+                    } else {
+                        q1ToggleSelection(card.id);
+                    }
+                });
+
+                // Tastatur: Enter/Leertaste = Klick
+                el.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                        e.preventDefault();
+                        el.click();
+                    }
+                });
+            });
+
+            // Drop auf die Source = Karte zurücknehmen
+            source.addEventListener('dragenter', function(e) {
+                if (quizState.answers.q1.checked) return;
+                e.preventDefault();
+            });
+            source.addEventListener('dragover', function(e) {
+                if (quizState.answers.q1.checked) return;
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+            source.addEventListener('drop', function(e) {
+                if (quizState.answers.q1.checked) return;
+                e.preventDefault();
+                const cardId = e.dataTransfer.getData('text/plain');
+                if (cardId) {
+                    // DOM-Move auf nächsten Tick verschieben, damit dragend zuerst feuert
+                    window.setTimeout(function() {
+                        q1AssignCard(cardId, null);
+                    }, 0);
+                }
+            });
+
+            // Drag- und Klick-Events pro Zone
+            Q1_ZONES.forEach(function(zone) {
+                const zoneEl = qEl.querySelector('[data-zone-id="' + zone + '"]');
+                if (!zoneEl) return;
+                zoneEl.addEventListener('dragenter', function(e) {
+                    if (quizState.answers.q1.checked) return;
+                    e.preventDefault();
+                });
+                zoneEl.addEventListener('dragover', function(e) {
+                    if (quizState.answers.q1.checked) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    zoneEl.classList.add('is-dragover');
+                });
+                zoneEl.addEventListener('dragleave', function() {
+                    zoneEl.classList.remove('is-dragover');
+                });
+                zoneEl.addEventListener('drop', function(e) {
+                    if (quizState.answers.q1.checked) return;
+                    e.preventDefault();
+                    zoneEl.classList.remove('is-dragover');
+                    const cardId = e.dataTransfer.getData('text/plain');
+                    if (cardId) {
+                        // DOM-Move auf nächsten Tick verschieben, damit dragend zuerst feuert
+                        window.setTimeout(function() {
+                            q1AssignCard(cardId, zone);
+                        }, 0);
+                    }
+                });
+                // Tap-to-Assign: Klick auf leeren Zonen-Bereich platziert die selektierte Karte
+                zoneEl.addEventListener('click', function(e) {
+                    if (quizState.answers.q1.checked) return;
+                    if (e.target.closest('.q1-drag-card')) return;
+                    const selected = qEl.querySelector('.q1-drag-card.is-selected');
+                    if (selected) {
+                        q1AssignCard(selected.dataset.cardId, zone);
+                    }
+                });
+            });
+
+            // Q1-Hooks auf quizData registrieren
+            // (canCheck ist bereits auf Modul-Ebene registriert — siehe unten)
+            quizData.q1.applyValidation = q1ApplyValidation;
+            quizData.q1.reset = q1Reset;
+
+            // Initial-Render
+            q1Render();
+            if (quizState.answers.q1.checked) {
+                q1ApplyValidation();
+            }
+
+            q1Initialized = true;
+        }
+
+        // ========== Frage 2: Single-Choice "Funktionsprinzip generative KI" ==========
+
+        const Q2_OPTIONS = [
+            { id: 'a', text: 'Sie sucht in einer Wissensdatenbank nach der besten Antwort.' },
+            { id: 'b', text: 'Sie berechnet Wort für Wort das wahrscheinlichste nächste Wort.' },
+            { id: 'c', text: 'Sie analysiert die Frage und schließt logisch auf die Antwort.' },
+            { id: 'd', text: 'Sie greift auf das Internet zu und prüft die aktuellen Quellen.' }
+        ];
+        const Q2_CORRECT_ID = 'b';
+        const q2OptionElements = {};
+        let q2Initialized = false;
+
+        function q2InitAnswer() {
+            return {
+                selectedOption: null,
+                optionOrder: quizShuffle(Q2_OPTIONS.map(function(o) { return o.id; }))
+            };
+        }
+
+        function q2EnsureAnswer() {
+            const a = quizState.answers.q2.answer;
+            const validIds = Q2_OPTIONS.map(function(o) { return o.id; });
+            const isValid = a && Array.isArray(a.optionOrder) &&
+                a.optionOrder.length === Q2_OPTIONS.length &&
+                a.optionOrder.every(function(id) { return validIds.indexOf(id) !== -1; }) &&
+                ('selectedOption' in a) &&
+                (a.selectedOption === null || validIds.indexOf(a.selectedOption) !== -1);
+            if (!isValid) {
+                quizState.answers.q2.answer = q2InitAnswer();
+            }
+        }
+
+        function q2CanCheck(answerState) {
+            if (!answerState || !answerState.answer) return false;
+            return answerState.answer.selectedOption !== null;
+        }
+
+        function q2Select(optionId) {
+            if (quizState.answers.q2.checked) return;
+            quizState.answers.q2.answer.selectedOption = optionId;
+            saveQuizState();
+            q2Render();
+            updateCheckButtonState('q2');
+        }
+
+        function q2Render() {
+            const qEl = questionEls.q2;
+            if (!qEl) return;
+            const container = qEl.querySelector('.q2-options');
+            const state = quizState.answers.q2.answer;
+
+            // DOM-Reihenfolge an optionOrder ausrichten (re-append in dieser Reihenfolge)
+            state.optionOrder.forEach(function(optId) {
+                const el = q2OptionElements[optId];
+                if (el && container) container.appendChild(el);
+            });
+
+            // Roving Tabindex — nur die aktuell ausgewählte (oder bei null: die erste) Option ist tabbierbar
+            const tabbableId = state.selectedOption !== null ? state.selectedOption : state.optionOrder[0];
+
+            // aria-checked, is-selected, alte Validierungs-Klassen entfernen, Roving tabindex setzen
+            Q2_OPTIONS.forEach(function(opt) {
+                const el = q2OptionElements[opt.id];
+                if (!el) return;
+                const isSelected = state.selectedOption === opt.id;
+                el.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                el.setAttribute('tabindex', opt.id === tabbableId ? '0' : '-1');
+                if (isSelected) {
+                    el.classList.add('is-selected');
+                } else {
+                    el.classList.remove('is-selected');
+                }
+                el.classList.remove('is-correct');
+                el.classList.remove('is-incorrect');
+                el.classList.remove('is-correct-answer');
+            });
+        }
+
+        function q2ApplyValidation() {
+            const state = quizState.answers.q2.answer;
+            const selected = state.selectedOption;
+            if (!selected) return;
+            Q2_OPTIONS.forEach(function(opt) {
+                const el = q2OptionElements[opt.id];
+                if (!el) return;
+                // Korrekte Antwort immer als is-correct-answer markieren
+                if (opt.id === Q2_CORRECT_ID) {
+                    el.classList.add('is-correct-answer');
+                }
+                // Gewählte Option entsprechend richtig/falsch markieren
+                if (opt.id === selected) {
+                    if (opt.id === Q2_CORRECT_ID) {
+                        el.classList.add('is-correct');
+                    } else {
+                        el.classList.add('is-incorrect');
+                    }
+                }
+            });
+        }
+
+        function q2Reset() {
+            // optionOrder bleibt erhalten — Reihenfolge soll bei "Erneut versuchen" stabil bleiben
+            quizState.answers.q2.answer.selectedOption = null;
+            q2Render();
+        }
+
+        function q2HandleKeydown(e, optionId) {
+            if (quizState.answers.q2.checked) return;
+            const order = quizState.answers.q2.answer.optionOrder;
+            const idx = order.indexOf(optionId);
+
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                q2Select(optionId);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                const nextIdx = (idx + 1) % order.length;
+                const nextEl = q2OptionElements[order[nextIdx]];
+                if (nextEl) {
+                    nextEl.focus();
+                    q2Select(order[nextIdx]);
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const prevIdx = (idx - 1 + order.length) % order.length;
+                const prevEl = q2OptionElements[order[prevIdx]];
+                if (prevEl) {
+                    prevEl.focus();
+                    q2Select(order[prevIdx]);
+                }
+            }
+        }
+
+        function q2Init() {
+            if (q2Initialized) return;
+            q2EnsureAnswer();
+            saveQuizState();
+
+            const qEl = questionEls.q2;
+            if (!qEl) return;
+            const container = qEl.querySelector('.q2-options');
+            if (!container) return;
+
+            // Option-Elemente erzeugen — Reihenfolge spielt hier keine Rolle,
+            // q2Render() ordnet sie anschließend gemäß optionOrder
+            Q2_OPTIONS.forEach(function(opt) {
+                const el = document.createElement('div');
+                el.className = 'q2-option';
+                el.setAttribute('role', 'radio');
+                el.setAttribute('tabindex', '0');
+                el.setAttribute('aria-checked', 'false');
+                el.dataset.optionId = opt.id;
+
+                const indicator = document.createElement('span');
+                indicator.className = 'q2-option-indicator';
+                indicator.setAttribute('aria-hidden', 'true');
+
+                const text = document.createElement('span');
+                text.className = 'q2-option-text';
+                text.textContent = opt.text;
+
+                el.appendChild(indicator);
+                el.appendChild(text);
+
+                q2OptionElements[opt.id] = el;
+                container.appendChild(el);
+
+                el.addEventListener('click', function() {
+                    if (quizState.answers.q2.checked) return;
+                    q2Select(opt.id);
+                });
+
+                el.addEventListener('keydown', function(e) {
+                    q2HandleKeydown(e, opt.id);
+                });
+            });
+
+            // applyValidation und reset registrieren (canCheck ist Modul-Ebene)
+            quizData.q2.applyValidation = q2ApplyValidation;
+            quizData.q2.reset = q2Reset;
+
+            q2Render();
+            if (quizState.answers.q2.checked) {
+                q2ApplyValidation();
+            }
+
+            q2Initialized = true;
+        }
+
+        // canCheck auf Modul-Ebene registrieren (vor loadQuizState)
+        quizData.q2.canCheck = q2CanCheck;
+        quizData.q2.initAnswer = q2InitAnswer;
+
+        // ========== Frage 3: Reihenfolge "Schichten chronologisch ordnen" ==========
+        // Pattern aus Q1 (q1JustDragged-Flag, verzögerter Drop-Move via setTimeout(0))
+        // hier wiederverwendet — bei späteren Refaktorings ggf. zu generischem Drag-Helper zusammenfassen.
+
+        const Q3_ITEMS = [
+            { id: 'regelbasiert', text: 'Regelbasierte Systeme' },
+            { id: 'ml', text: 'Maschinelles Lernen' },
+            { id: 'dl', text: 'Deep Learning' },
+            { id: 'generativ', text: 'Generative KI' }
+        ];
+        const Q3_CORRECT_ORDER = ['regelbasiert', 'ml', 'dl', 'generativ'];
+        // Fixe Start-Reihenfolge: alle vier Positionen falsch — maximaler Lernanlass, kein Zufall
+        const Q3_INITIAL_ORDER = ['generativ', 'dl', 'regelbasiert', 'ml'];
+        const q3ItemElements = {};
+        let q3Initialized = false;
+        let q3JustDragged = false;
+        let q3DragResetTimeoutId = null;
+        let q3DragItemId = null;
+        let q3LastActiveItemId = null; // A2 — Roving Tabindex auf zuletzt aktivem Item
+
+        function q3InitAnswer() {
+            return {
+                currentOrder: Q3_INITIAL_ORDER.slice()
+            };
+        }
+
+        function q3EnsureAnswer() {
+            const a = quizState.answers.q3.answer;
+            const validIds = Q3_ITEMS.map(function(i) { return i.id; });
+            const isValid = a && Array.isArray(a.currentOrder) &&
+                a.currentOrder.length === Q3_ITEMS.length &&
+                a.currentOrder.every(function(id) { return validIds.indexOf(id) !== -1; }) &&
+                // alle vier müssen genau einmal vorkommen
+                (new Set(a.currentOrder)).size === Q3_ITEMS.length;
+            if (!isValid) {
+                quizState.answers.q3.answer = q3InitAnswer();
+            }
+        }
+
+        function q3CanCheck(answerState) {
+            if (!answerState || !answerState.answer) return false;
+            const order = answerState.answer.currentOrder;
+            if (!Array.isArray(order) || order.length !== Q3_ITEMS.length) return false;
+            const validIds = Q3_ITEMS.map(function(i) { return i.id; });
+            return order.every(function(id) { return validIds.indexOf(id) !== -1; }) &&
+                (new Set(order)).size === Q3_ITEMS.length;
+        }
+
+        function q3MoveBy(itemId, delta) {
+            if (quizState.answers.q3.checked) return;
+            const order = quizState.answers.q3.answer.currentOrder;
+            const idx = order.indexOf(itemId);
+            if (idx === -1) return;
+            const newIdx = idx + delta;
+            if (newIdx < 0 || newIdx >= order.length) return;
+            order.splice(idx, 1);
+            order.splice(newIdx, 0, itemId);
+            q3LastActiveItemId = itemId;
+            saveQuizState();
+            q3Render();
+        }
+
+        function q3MoveTo(itemId, targetIdx) {
+            if (quizState.answers.q3.checked) return;
+            const order = quizState.answers.q3.answer.currentOrder;
+            const oldIdx = order.indexOf(itemId);
+            if (oldIdx === -1) return;
+            order.splice(oldIdx, 1);
+            const clamped = Math.max(0, Math.min(targetIdx, order.length));
+            order.splice(clamped, 0, itemId);
+            q3LastActiveItemId = itemId;
+            saveQuizState();
+            q3Render();
+        }
+
+        function q3ClearDropIndicators() {
+            const qEl = questionEls.q3;
+            if (!qEl) return;
+            qEl.querySelectorAll('.q3-order-item.is-drop-above, .q3-order-item.is-drop-below').forEach(function(el) {
+                el.classList.remove('is-drop-above');
+                el.classList.remove('is-drop-below');
+            });
+        }
+
+        function q3Render() {
+            const qEl = questionEls.q3;
+            if (!qEl) return;
+            const list = qEl.querySelector('.q3-order-list');
+            if (!list) return;
+            const order = quizState.answers.q3.answer.currentOrder;
+
+            // DOM-Reihenfolge anpassen
+            order.forEach(function(itemId) {
+                const el = q3ItemElements[itemId];
+                if (el) list.appendChild(el);
+            });
+
+            // Position-Nummern, Arrow-disabled-State
+            order.forEach(function(itemId, idx) {
+                const el = q3ItemElements[itemId];
+                if (!el) return;
+                const posEl = el.querySelector('.q3-order-item-position');
+                if (posEl) posEl.textContent = String(idx + 1);
+                const upBtn = el.querySelector('.q3-order-item-arrow-up');
+                const downBtn = el.querySelector('.q3-order-item-arrow-down');
+                if (upBtn) upBtn.disabled = (idx === 0);
+                if (downBtn) downBtn.disabled = (idx === order.length - 1);
+            });
+
+            // Roving Tabindex: zuletzt aktives Item, sonst Position 0
+            const tabbableId = q3LastActiveItemId !== null && order.indexOf(q3LastActiveItemId) !== -1
+                ? q3LastActiveItemId
+                : order[0];
+            order.forEach(function(itemId) {
+                const el = q3ItemElements[itemId];
+                if (el) el.setAttribute('tabindex', itemId === tabbableId ? '0' : '-1');
+            });
+
+            // Validierungs- und Drop-Klassen zurücksetzen, Hint leeren
+            order.forEach(function(itemId) {
+                const el = q3ItemElements[itemId];
+                if (!el) return;
+                el.classList.remove('is-correct');
+                el.classList.remove('is-incorrect');
+                el.classList.remove('is-drop-above');
+                el.classList.remove('is-drop-below');
+                const hint = el.querySelector('.q3-order-item-correct-hint');
+                if (hint) hint.textContent = '';
+            });
+        }
+
+        function q3ApplyValidation() {
+            const order = quizState.answers.q3.answer.currentOrder;
+            order.forEach(function(itemId, idx) {
+                const el = q3ItemElements[itemId];
+                if (!el) return;
+                const correctIdx = Q3_CORRECT_ORDER.indexOf(itemId);
+                if (correctIdx === idx) {
+                    el.classList.add('is-correct');
+                } else {
+                    el.classList.add('is-incorrect');
+                    const hint = el.querySelector('.q3-order-item-correct-hint');
+                    if (hint) {
+                        hint.textContent = 'Korrekte Position: ' + (correctIdx + 1);
+                    }
+                }
+            });
+        }
+
+        function q3Reset() {
+            quizState.answers.q3.answer = q3InitAnswer();
+            q3Render();
+        }
+
+        function q3HandleKeydown(e, itemId) {
+            if (quizState.answers.q3.checked) return;
+            const order = quizState.answers.q3.answer.currentOrder;
+            const idx = order.indexOf(itemId);
+            if (idx === -1) return;
+
+            // Shift + Pfeil → Element verschieben
+            if (e.shiftKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+                e.preventDefault();
+                const delta = e.key === 'ArrowDown' ? 1 : -1;
+                q3MoveBy(itemId, delta);
+                // Fokus auf das verschobene Element halten
+                window.setTimeout(function() {
+                    const el = q3ItemElements[itemId];
+                    if (el) {
+                        // Roving Tabindex: dem fokussierten Element auch tabindex=0 geben
+                        Object.keys(q3ItemElements).forEach(function(id) {
+                            q3ItemElements[id].setAttribute('tabindex', id === itemId ? '0' : '-1');
+                        });
+                        el.focus();
+                    }
+                }, 0);
+                return;
+            }
+
+            // Pfeil ohne Modifier → Fokus auf Nachbar verschieben
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (idx < order.length - 1) {
+                    const nextId = order[idx + 1];
+                    q3LastActiveItemId = nextId;
+                    const nextEl = q3ItemElements[nextId];
+                    if (nextEl) {
+                        Object.keys(q3ItemElements).forEach(function(id) {
+                            q3ItemElements[id].setAttribute('tabindex', id === nextId ? '0' : '-1');
+                        });
+                        nextEl.focus();
+                    }
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (idx > 0) {
+                    const prevId = order[idx - 1];
+                    q3LastActiveItemId = prevId;
+                    const prevEl = q3ItemElements[prevId];
+                    if (prevEl) {
+                        Object.keys(q3ItemElements).forEach(function(id) {
+                            q3ItemElements[id].setAttribute('tabindex', id === prevId ? '0' : '-1');
+                        });
+                        prevEl.focus();
+                    }
+                }
+            }
+        }
+
+        function q3Init() {
+            if (q3Initialized) return;
+            q3EnsureAnswer();
+            saveQuizState();
+
+            const qEl = questionEls.q3;
+            if (!qEl) return;
+            const list = qEl.querySelector('.q3-order-list');
+            if (!list) return;
+
+            // Listen-Items erzeugen — Reihenfolge spielt hier keine Rolle, q3Render() ordnet später
+            Q3_ITEMS.forEach(function(item) {
+                const li = document.createElement('li');
+                li.className = 'q3-order-item';
+                li.setAttribute('draggable', 'true');
+                li.setAttribute('tabindex', '-1');
+                li.setAttribute('aria-label', item.text);
+                li.dataset.itemId = item.id;
+
+                const row = document.createElement('div');
+                row.className = 'q3-order-item-row';
+
+                const pos = document.createElement('div');
+                pos.className = 'q3-order-item-position';
+                pos.setAttribute('aria-hidden', 'true');
+
+                const text = document.createElement('div');
+                text.className = 'q3-order-item-text';
+                text.textContent = item.text;
+
+                const controls = document.createElement('div');
+                controls.className = 'q3-order-item-controls';
+
+                const upBtn = document.createElement('button');
+                upBtn.className = 'q3-order-item-arrow q3-order-item-arrow-up';
+                upBtn.setAttribute('type', 'button');
+                upBtn.setAttribute('aria-label', item.text + ' nach oben verschieben');
+                upBtn.textContent = '↑';
+                upBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    q3MoveBy(item.id, -1);
+                });
+
+                const downBtn = document.createElement('button');
+                downBtn.className = 'q3-order-item-arrow q3-order-item-arrow-down';
+                downBtn.setAttribute('type', 'button');
+                downBtn.setAttribute('aria-label', item.text + ' nach unten verschieben');
+                downBtn.textContent = '↓';
+                downBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    q3MoveBy(item.id, 1);
+                });
+
+                controls.appendChild(upBtn);
+                controls.appendChild(downBtn);
+
+                row.appendChild(pos);
+                row.appendChild(text);
+                row.appendChild(controls);
+
+                const hint = document.createElement('div');
+                hint.className = 'q3-order-item-correct-hint';
+
+                li.appendChild(row);
+                li.appendChild(hint);
+
+                q3ItemElements[item.id] = li;
+                list.appendChild(li);
+
+                // Drag-Start
+                li.addEventListener('dragstart', function(e) {
+                    if (quizState.answers.q3.checked) {
+                        e.preventDefault();
+                        return;
+                    }
+                    q3JustDragged = true;
+                    q3DragItemId = item.id;
+                    e.dataTransfer.setData('text/plain', item.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                    li.classList.add('is-dragging');
+                });
+
+                li.addEventListener('dragend', function() {
+                    li.classList.remove('is-dragging');
+                    q3ClearDropIndicators();
+                    q3DragItemId = null;
+                    if (q3DragResetTimeoutId !== null) {
+                        window.clearTimeout(q3DragResetTimeoutId);
+                    }
+                    q3DragResetTimeoutId = window.setTimeout(function() {
+                        q3JustDragged = false;
+                        q3DragResetTimeoutId = null;
+                    }, 100);
+                });
+
+                li.addEventListener('dragenter', function(e) {
+                    if (quizState.answers.q3.checked) return;
+                    e.preventDefault();
+                });
+
+                li.addEventListener('dragover', function(e) {
+                    if (quizState.answers.q3.checked) return;
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = 'move';
+                    // Drop-Indikator nicht über dem gezogenen Item selbst zeigen
+                    if (li.dataset.itemId === q3DragItemId) return;
+                    const rect = li.getBoundingClientRect();
+                    const midY = rect.top + rect.height / 2;
+                    const isUpperHalf = e.clientY < midY;
+                    // Andere Items entreinigen
+                    q3ClearDropIndicators();
+                    if (isUpperHalf) {
+                        li.classList.add('is-drop-above');
+                    } else {
+                        li.classList.add('is-drop-below');
+                    }
+                });
+
+                li.addEventListener('dragleave', function(e) {
+                    if (!li.contains(e.relatedTarget)) {
+                        li.classList.remove('is-drop-above');
+                        li.classList.remove('is-drop-below');
+                    }
+                });
+
+                li.addEventListener('drop', function(e) {
+                    if (quizState.answers.q3.checked) return;
+                    e.preventDefault();
+                    const draggedId = e.dataTransfer.getData('text/plain');
+                    if (!draggedId || draggedId === li.dataset.itemId) {
+                        q3ClearDropIndicators();
+                        return;
+                    }
+                    const rect = li.getBoundingClientRect();
+                    const midY = rect.top + rect.height / 2;
+                    const isUpperHalf = e.clientY < midY;
+                    q3ClearDropIndicators();
+                    // DOM-Move auf nächsten Tick verschieben
+                    window.setTimeout(function() {
+                        const order = quizState.answers.q3.answer.currentOrder;
+                        const oldIdx = order.indexOf(draggedId);
+                        if (oldIdx === -1) return;
+                        order.splice(oldIdx, 1);
+                        let targetIdx = order.indexOf(li.dataset.itemId);
+                        if (!isUpperHalf) targetIdx++;
+                        order.splice(targetIdx, 0, draggedId);
+                        q3LastActiveItemId = draggedId;
+                        saveQuizState();
+                        q3Render();
+                    }, 0);
+                });
+
+                li.addEventListener('keydown', function(e) {
+                    q3HandleKeydown(e, item.id);
+                });
+            });
+
+            // Liste insgesamt: dragover/enter erlauben damit Drop auch zwischen Items klappt
+            list.addEventListener('dragenter', function(e) {
+                if (quizState.answers.q3.checked) return;
+                e.preventDefault();
+            });
+            list.addEventListener('dragover', function(e) {
+                if (quizState.answers.q3.checked) return;
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+
+            quizData.q3.applyValidation = q3ApplyValidation;
+            quizData.q3.reset = q3Reset;
+
+            q3Render();
+            if (quizState.answers.q3.checked) {
+                q3ApplyValidation();
+            }
+
+            q3Initialized = true;
+        }
+
+        // canCheck auf Modul-Ebene registrieren (vor loadQuizState)
+        quizData.q3.canCheck = q3CanCheck;
+        quizData.q3.initAnswer = q3InitAnswer;
+
+        // ========== Frage 4: Multiple-Choice "Aussagen über regelbasierte Systeme prüfen" ==========
+
+        const Q4_OPTIONS = [
+            { id: 'a', text: 'Sie folgen Regeln, die ein Mensch programmiert hat.', correct: true },
+            { id: 'b', text: 'Gleicher Input ergibt immer den gleichen Output.', correct: true },
+            { id: 'c', text: 'Sie lernen aus Daten und verbessern sich mit der Zeit.', correct: false },
+            { id: 'd', text: 'Ihre Logik ist vollständig nachvollziehbar.', correct: true },
+            { id: 'e', text: 'Sie können neue Inhalte erzeugen, die es vorher nicht gab.', correct: false }
+        ];
+        const Q4_CORRECT_IDS = Q4_OPTIONS.filter(function(o) { return o.correct; }).map(function(o) { return o.id; });
+        const q4OptionElements = {};
+        let q4Initialized = false;
+        let q4LastActiveOptionId = null; // Roving Tabindex
+
+        function q4InitAnswer() {
+            return {
+                selectedOptions: []
+            };
+        }
+
+        function q4EnsureAnswer() {
+            const a = quizState.answers.q4.answer;
+            const validIds = Q4_OPTIONS.map(function(o) { return o.id; });
+            const isValid = a && Array.isArray(a.selectedOptions) &&
+                a.selectedOptions.every(function(id) { return validIds.indexOf(id) !== -1; });
+            if (!isValid) {
+                quizState.answers.q4.answer = q4InitAnswer();
+            }
+        }
+
+        function q4CanCheck(answerState) {
+            if (!answerState || !answerState.answer) return false;
+            const sel = answerState.answer.selectedOptions;
+            return Array.isArray(sel) && sel.length > 0;
+        }
+
+        function q4Toggle(optionId) {
+            if (quizState.answers.q4.checked) return;
+            const selected = quizState.answers.q4.answer.selectedOptions;
+            const idx = selected.indexOf(optionId);
+            if (idx === -1) {
+                selected.push(optionId);
+            } else {
+                selected.splice(idx, 1);
+            }
+            q4LastActiveOptionId = optionId;
+            saveQuizState();
+            q4Render();
+            updateCheckButtonState('q4');
+        }
+
+        function q4Render() {
+            const qEl = questionEls.q4;
+            if (!qEl) return;
+            const state = quizState.answers.q4.answer;
+
+            // Roving Tabindex
+            const validIds = Q4_OPTIONS.map(function(o) { return o.id; });
+            const tabbableId = q4LastActiveOptionId !== null && validIds.indexOf(q4LastActiveOptionId) !== -1
+                ? q4LastActiveOptionId
+                : Q4_OPTIONS[0].id;
+
+            Q4_OPTIONS.forEach(function(opt) {
+                const el = q4OptionElements[opt.id];
+                if (!el) return;
+                const isSelected = state.selectedOptions.indexOf(opt.id) !== -1;
+                el.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                el.setAttribute('tabindex', opt.id === tabbableId ? '0' : '-1');
+                if (isSelected) {
+                    el.classList.add('is-selected');
+                } else {
+                    el.classList.remove('is-selected');
+                }
+                el.classList.remove('is-correct');
+                el.classList.remove('is-incorrect');
+                el.classList.remove('is-missed');
+                const hint = el.querySelector('.q4-option-hint');
+                if (hint) hint.textContent = '';
+            });
+        }
+
+        function q4ApplyValidation() {
+            const state = quizState.answers.q4.answer;
+            const selected = state.selectedOptions;
+            Q4_OPTIONS.forEach(function(opt) {
+                const el = q4OptionElements[opt.id];
+                if (!el) return;
+                const isSelected = selected.indexOf(opt.id) !== -1;
+                const isCorrect = opt.correct;
+                if (isCorrect && isSelected) {
+                    el.classList.add('is-correct');
+                } else if (isCorrect && !isSelected) {
+                    el.classList.add('is-missed');
+                    const hint = el.querySelector('.q4-option-hint');
+                    if (hint) hint.textContent = 'Wäre korrekt gewesen';
+                } else if (!isCorrect && isSelected) {
+                    el.classList.add('is-incorrect');
+                }
+                // !isCorrect && !isSelected: keine Markierung — Lernende hat korrekt liegen lassen
+            });
+        }
+
+        function q4Reset() {
+            quizState.answers.q4.answer.selectedOptions = [];
+            q4Render();
+        }
+
+        function q4HandleKeydown(e, optionId) {
+            if (quizState.answers.q4.checked) return;
+            const order = Q4_OPTIONS.map(function(o) { return o.id; });
+            const idx = order.indexOf(optionId);
+            if (idx === -1) return;
+
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                // Multi-Choice: Leertaste/Enter togglet die Auswahl (im Unterschied zu Q2-Radio)
+                e.preventDefault();
+                q4Toggle(optionId);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                if (idx < order.length - 1) {
+                    const nextId = order[idx + 1];
+                    q4LastActiveOptionId = nextId;
+                    const nextEl = q4OptionElements[nextId];
+                    if (nextEl) {
+                        Q4_OPTIONS.forEach(function(o) {
+                            q4OptionElements[o.id].setAttribute('tabindex', o.id === nextId ? '0' : '-1');
+                        });
+                        nextEl.focus();
+                    }
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (idx > 0) {
+                    const prevId = order[idx - 1];
+                    q4LastActiveOptionId = prevId;
+                    const prevEl = q4OptionElements[prevId];
+                    if (prevEl) {
+                        Q4_OPTIONS.forEach(function(o) {
+                            q4OptionElements[o.id].setAttribute('tabindex', o.id === prevId ? '0' : '-1');
+                        });
+                        prevEl.focus();
+                    }
+                }
+            }
+        }
+
+        function q4Init() {
+            if (q4Initialized) return;
+            q4EnsureAnswer();
+            saveQuizState();
+
+            const qEl = questionEls.q4;
+            if (!qEl) return;
+            const container = qEl.querySelector('.q4-options');
+            if (!container) return;
+
+            // Aussagen in fester Reihenfolge erzeugen (kein Shuffle)
+            Q4_OPTIONS.forEach(function(opt) {
+                const el = document.createElement('div');
+                el.className = 'q4-option';
+                el.setAttribute('role', 'checkbox');
+                el.setAttribute('tabindex', '-1');
+                el.setAttribute('aria-checked', 'false');
+                el.dataset.optionId = opt.id;
+
+                const row = document.createElement('div');
+                row.className = 'q4-option-row';
+
+                const indicator = document.createElement('span');
+                indicator.className = 'q4-option-indicator';
+                indicator.setAttribute('aria-hidden', 'true');
+
+                const text = document.createElement('span');
+                text.className = 'q4-option-text';
+                text.textContent = opt.text;
+
+                row.appendChild(indicator);
+                row.appendChild(text);
+
+                const hint = document.createElement('div');
+                hint.className = 'q4-option-hint';
+
+                el.appendChild(row);
+                el.appendChild(hint);
+
+                q4OptionElements[opt.id] = el;
+                container.appendChild(el);
+
+                el.addEventListener('click', function() {
+                    if (quizState.answers.q4.checked) return;
+                    q4Toggle(opt.id);
+                });
+
+                el.addEventListener('keydown', function(e) {
+                    q4HandleKeydown(e, opt.id);
+                });
+            });
+
+            quizData.q4.applyValidation = q4ApplyValidation;
+            quizData.q4.reset = q4Reset;
+
+            q4Render();
+            if (quizState.answers.q4.checked) {
+                q4ApplyValidation();
+            }
+
+            q4Initialized = true;
+        }
+
+        // canCheck auf Modul-Ebene registrieren (vor loadQuizState)
+        quizData.q4.canCheck = q4CanCheck;
+        quizData.q4.initAnswer = q4InitAnswer;
+
+        // ========== Frage 5: Lückentext "Drei Aussagen vervollständigen" ==========
+
+        const Q5_GAPS = [
+            {
+                id: 'gap1',
+                options: ['regelbasierten', 'generativen', 'lernenden', 'neuronalen'],
+                correct: 'regelbasierten'
+            },
+            {
+                id: 'gap2',
+                options: ['maschinelles Lernen', 'Deep Learning', 'regelbasierte KI', 'generative KI'],
+                correct: 'Deep Learning'
+            },
+            {
+                id: 'gap3',
+                options: ['richtig', 'falsch', 'nur teilweise zutreffend', 'überholt'],
+                correct: 'richtig'
+            }
+        ];
+        const Q5_GAP_IDS = Q5_GAPS.map(function(g) { return g.id; });
+        const Q5_PLACEHOLDER = '— bitte wählen —';
+        const q5GapElements = {};
+        const q5GapHighlightIndex = {};
+        let q5Initialized = false;
+        let q5DocumentClickHandler = null;
+
+        function q5InitAnswer() {
+            return {
+                selections: { gap1: null, gap2: null, gap3: null }
+            };
+        }
+
+        function q5EnsureAnswer() {
+            const a = quizState.answers.q5.answer;
+            const isValid = a && a.selections && typeof a.selections === 'object' &&
+                Q5_GAP_IDS.every(function(gid) {
+                    const v = a.selections[gid];
+                    if (v === null || v === undefined) return v === null || true; // null akzeptiert
+                    const gap = Q5_GAPS.find(function(g) { return g.id === gid; });
+                    return gap && gap.options.indexOf(v) !== -1;
+                });
+            if (!isValid) {
+                quizState.answers.q5.answer = q5InitAnswer();
+            } else {
+                // undefined → null normalisieren
+                Q5_GAP_IDS.forEach(function(gid) {
+                    if (a.selections[gid] === undefined) a.selections[gid] = null;
+                });
+            }
+        }
+
+        function q5CanCheck(answerState) {
+            if (!answerState || !answerState.answer) return false;
+            const sel = answerState.answer.selections;
+            if (!sel) return false;
+            return Q5_GAP_IDS.every(function(gid) { return sel[gid] !== null && sel[gid] !== undefined; });
+        }
+
+        function q5AnyDropdownOpen() {
+            return Q5_GAP_IDS.some(function(gid) {
+                const el = q5GapElements[gid];
+                return el && el.classList.contains('is-open');
+            });
+        }
+
+        function q5InstallDocumentClickHandler() {
+            if (q5DocumentClickHandler !== null) return;
+            q5DocumentClickHandler = function(e) {
+                let insideOpen = false;
+                Q5_GAP_IDS.forEach(function(gid) {
+                    const el = q5GapElements[gid];
+                    if (el && el.classList.contains('is-open') && el.contains(e.target)) {
+                        insideOpen = true;
+                    }
+                });
+                if (!insideOpen) q5CloseAllDropdowns();
+            };
+            document.addEventListener('mousedown', q5DocumentClickHandler);
+        }
+
+        function q5RemoveDocumentClickHandler() {
+            if (q5DocumentClickHandler === null) return;
+            document.removeEventListener('mousedown', q5DocumentClickHandler);
+            q5DocumentClickHandler = null;
+        }
+
+        function q5GetHighlightIndex(gapId) {
+            return q5GapHighlightIndex[gapId] !== undefined ? q5GapHighlightIndex[gapId] : 0;
+        }
+
+        function q5SetHighlight(gapId, idx) {
+            q5GapHighlightIndex[gapId] = idx;
+            const gapEl = q5GapElements[gapId];
+            if (!gapEl) return;
+            const options = gapEl.querySelectorAll('.q5-gap-option');
+            options.forEach(function(opt, i) {
+                if (i === idx) {
+                    opt.classList.add('is-highlighted');
+                    opt.scrollIntoView({ block: 'nearest' });
+                } else {
+                    opt.classList.remove('is-highlighted');
+                }
+            });
+        }
+
+        function q5OpenDropdown(gapId) {
+            if (quizState.answers.q5.checked) return;
+            // Andere Dropdowns schließen
+            Q5_GAP_IDS.forEach(function(gid) {
+                if (gid !== gapId) {
+                    const el = q5GapElements[gid];
+                    if (el && el.classList.contains('is-open')) {
+                        el.classList.remove('is-open');
+                        const t = el.querySelector('.q5-gap-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+            const gapEl = q5GapElements[gapId];
+            if (!gapEl) return;
+            gapEl.classList.add('is-open');
+            const trigger = gapEl.querySelector('.q5-gap-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'true');
+            // Highlight setzen: aktuelle Auswahl oder erste Option
+            const gap = Q5_GAPS.find(function(g) { return g.id === gapId; });
+            const current = quizState.answers.q5.answer.selections[gapId];
+            let idx = 0;
+            if (current !== null) {
+                const found = gap.options.indexOf(current);
+                if (found !== -1) idx = found;
+            }
+            q5SetHighlight(gapId, idx);
+            // Globalen Klick-außerhalb-Handler aktivieren (idempotent)
+            q5InstallDocumentClickHandler();
+        }
+
+        function q5CloseDropdown(gapId) {
+            const gapEl = q5GapElements[gapId];
+            if (!gapEl) return;
+            gapEl.classList.remove('is-open');
+            const trigger = gapEl.querySelector('.q5-gap-trigger');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            // Wenn kein Dropdown mehr offen: Document-Handler entfernen
+            if (!q5AnyDropdownOpen()) q5RemoveDocumentClickHandler();
+        }
+
+        function q5CloseAllDropdowns() {
+            Q5_GAP_IDS.forEach(function(gid) {
+                const el = q5GapElements[gid];
+                if (el) {
+                    el.classList.remove('is-open');
+                    const t = el.querySelector('.q5-gap-trigger');
+                    if (t) t.setAttribute('aria-expanded', 'false');
+                }
+            });
+            q5RemoveDocumentClickHandler();
+        }
+
+        function q5SelectOption(gapId, value) {
+            if (quizState.answers.q5.checked) return;
+            quizState.answers.q5.answer.selections[gapId] = value;
+            saveQuizState();
+            q5CloseDropdown(gapId);
+            q5Render();
+            updateCheckButtonState('q5');
+            // Fokus zurück auf Trigger
+            const gapEl = q5GapElements[gapId];
+            if (gapEl) {
+                const trigger = gapEl.querySelector('.q5-gap-trigger');
+                if (trigger) trigger.focus();
+            }
+        }
+
+        function q5Render() {
+            const qEl = questionEls.q5;
+            if (!qEl) return;
+            const state = quizState.answers.q5.answer;
+
+            Q5_GAPS.forEach(function(gap) {
+                const gapEl = q5GapElements[gap.id];
+                if (!gapEl) return;
+                const valueEl = gapEl.querySelector('.q5-gap-value');
+                const value = state.selections[gap.id];
+                if (valueEl) {
+                    valueEl.textContent = value !== null ? value : Q5_PLACEHOLDER;
+                }
+                if (value !== null) {
+                    gapEl.classList.add('is-filled');
+                } else {
+                    gapEl.classList.remove('is-filled');
+                }
+                gapEl.classList.remove('is-correct');
+                gapEl.classList.remove('is-incorrect');
+
+                // Selected-Option in Dropdown markieren
+                const options = gapEl.querySelectorAll('.q5-gap-option');
+                options.forEach(function(opt) {
+                    if (opt.dataset.value === value) {
+                        opt.classList.add('is-selected');
+                        opt.setAttribute('aria-selected', 'true');
+                    } else {
+                        opt.classList.remove('is-selected');
+                        opt.setAttribute('aria-selected', 'false');
+                    }
+                });
+            });
+
+            // Statement-Hints zurücksetzen
+            qEl.querySelectorAll('.q5-statement-hint').forEach(function(hint) {
+                hint.textContent = '';
+                hint.classList.remove('is-visible');
+            });
+        }
+
+        function q5ApplyValidation() {
+            const state = quizState.answers.q5.answer;
+            Q5_GAPS.forEach(function(gap) {
+                const gapEl = q5GapElements[gap.id];
+                if (!gapEl) return;
+                const value = state.selections[gap.id];
+                if (value === gap.correct) {
+                    gapEl.classList.add('is-correct');
+                } else {
+                    gapEl.classList.add('is-incorrect');
+                    const statementEl = gapEl.closest('.q5-statement');
+                    if (statementEl) {
+                        const hint = statementEl.querySelector('.q5-statement-hint');
+                        if (hint) {
+                            hint.textContent = 'Korrekt wäre: ' + gap.correct;
+                            hint.classList.add('is-visible');
+                        }
+                    }
+                }
+            });
+        }
+
+        function q5Reset() {
+            quizState.answers.q5.answer = q5InitAnswer();
+            q5CloseAllDropdowns();
+            q5Render();
+        }
+
+        function q5HandleTriggerKeydown(e, gapId) {
+            if (quizState.answers.q5.checked) return;
+            const gapEl = q5GapElements[gapId];
+            if (!gapEl) return;
+            const isOpen = gapEl.classList.contains('is-open');
+
+            if (!isOpen) {
+                if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    q5OpenDropdown(gapId);
+                }
+                return;
+            }
+
+            const gap = Q5_GAPS.find(function(g) { return g.id === gapId; });
+            if (!gap) return;
+            const currentIdx = q5GetHighlightIndex(gapId);
+
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                q5CloseDropdown(gapId);
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const newIdx = Math.min(gap.options.length - 1, currentIdx + 1);
+                q5SetHighlight(gapId, newIdx);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const newIdx = Math.max(0, currentIdx - 1);
+                q5SetHighlight(gapId, newIdx);
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                const value = gap.options[currentIdx];
+                if (value !== undefined) {
+                    q5SelectOption(gapId, value);
+                }
+            }
+        }
+
+        function q5Init() {
+            if (q5Initialized) return;
+            q5EnsureAnswer();
+            saveQuizState();
+
+            const qEl = questionEls.q5;
+            if (!qEl) return;
+
+            Q5_GAPS.forEach(function(gap) {
+                const gapEl = qEl.querySelector('.q5-gap[data-gap-id="' + gap.id + '"]');
+                if (!gapEl) return;
+                q5GapElements[gap.id] = gapEl;
+
+                const dropdown = gapEl.querySelector('.q5-gap-dropdown');
+                const trigger = gapEl.querySelector('.q5-gap-trigger');
+                if (!dropdown || !trigger) return;
+
+                // Verhindern, dass mousedown auf dem Dropdown den Fokus vom Trigger entfernt —
+                // sonst würde der focusout-Handler (C1) das Dropdown schließen, bevor der
+                // Option-Klick verarbeitet werden kann.
+                dropdown.addEventListener('mousedown', function(e) {
+                    e.preventDefault();
+                });
+
+                // Optionen ins Dropdown einfügen
+                gap.options.forEach(function(opt, optIdx) {
+                    const li = document.createElement('li');
+                    li.className = 'q5-gap-option';
+                    li.setAttribute('role', 'option');
+                    li.setAttribute('aria-selected', 'false');
+                    li.dataset.value = opt;
+                    li.dataset.gapId = gap.id;
+                    li.textContent = opt;
+
+                    li.addEventListener('click', function(e) {
+                        if (quizState.answers.q5.checked) return;
+                        e.stopPropagation();
+                        q5SelectOption(gap.id, opt);
+                    });
+
+                    li.addEventListener('mouseover', function() {
+                        q5SetHighlight(gap.id, optIdx);
+                    });
+
+                    dropdown.appendChild(li);
+                });
+
+                // Trigger-Klick: Toggle Open/Close
+                trigger.addEventListener('click', function(e) {
+                    if (quizState.answers.q5.checked) return;
+                    e.stopPropagation();
+                    if (gapEl.classList.contains('is-open')) {
+                        q5CloseDropdown(gap.id);
+                    } else {
+                        q5OpenDropdown(gap.id);
+                    }
+                });
+
+                trigger.addEventListener('keydown', function(e) {
+                    q5HandleTriggerKeydown(e, gap.id);
+                });
+
+                // C1 — Tab oder andere Fokus-Wechsel aus dem Gap schließen das Dropdown
+                gapEl.addEventListener('focusout', function(e) {
+                    // Wenn der neue Fokus noch im selben Gap liegt: nichts tun
+                    if (e.relatedTarget && gapEl.contains(e.relatedTarget)) return;
+                    // Wenn das Dropdown nicht offen ist: nichts tun
+                    if (!gapEl.classList.contains('is-open')) return;
+                    q5CloseDropdown(gap.id);
+                });
+            });
+
+            quizData.q5.applyValidation = q5ApplyValidation;
+            quizData.q5.reset = q5Reset;
+
+            q5Render();
+            if (quizState.answers.q5.checked) {
+                q5ApplyValidation();
+            }
+
+            q5Initialized = true;
+        }
+
+        // canCheck auf Modul-Ebene registrieren (vor loadQuizState)
+        quizData.q5.canCheck = q5CanCheck;
+        quizData.q5.initAnswer = q5InitAnswer;
+
+        // ===== Initialisierung =====
+        function init() {
+            quizState = loadQuizState();
+
+            // A2 — Initial-Render ohne sichtbare Fade-Animation
+            const allExplanations = sectionEl.querySelectorAll('.quiz-explanation');
+            allExplanations.forEach(function(e) {
+                e.classList.add('is-no-transition');
+            });
+
+            // Fragetyp-spezifische Initialisierungen
+            q1Init();
+            q2Init();
+            q3Init();
+            q4Init();
+            q5Init();
+
+            bindEvents();
+            renderCurrentQuestion();
+
+            // is-no-transition nach Initial-Frame entfernen (Folge-Klicks animieren)
+            window.requestAnimationFrame(function() {
+                window.requestAnimationFrame(function() {
+                    allExplanations.forEach(function(e) {
+                        e.classList.remove('is-no-transition');
+                    });
+                });
+            });
+        }
+
+        init();
+    })();
+    </script>
+</body>
+</html>
